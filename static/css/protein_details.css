@@ -311,3 +311,52 @@ nav.side-rail.panel a {
         display: none;
     }
 }
+
+
+
+
+/* Liste déroulante des protéines */
+.protein-search {
+    position: relative;
+}
+
+.search-results {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+
+    max-height: 250px;
+    overflow-y: auto;
+    display: none;
+}
+
+.search-result {
+    display: block;
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    background: white;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+}
+
+.search-result:hover {
+    background: #edf4f3;
+}
+
+.search-result strong {
+    display: block;
+    color: var(--ink);
+}
+
+.search-result small {
+    color: var(--muted);
+}

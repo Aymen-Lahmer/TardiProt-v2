@@ -195,9 +195,33 @@ function selectRow(row) {
 
 // La page de détails ne lit pas encore ce paramètre : elle s'ouvre simplement.
 function openDetails() {
-  if (selectedId) {
-    window.location.href = "/protein_details/?id=" + encodeURIComponent(selectedId);
-  }
+    console.log("NOUVELLE FONCTION OPENDETAILS EXÉCUTÉE");
+
+    if (!selectedId) return;
+
+    const protein = currentResults.find(
+        p => String(p.id) === String(selectedId)
+    );
+
+    if (!protein) {
+        console.error("Protéine introuvable :", selectedId);
+        return;
+    }
+
+    console.log("Protéine sélectionnée :", protein);
+
+    const params = new URLSearchParams();
+
+    if (protein.uniprot_id) {
+        params.set("uniprot", protein.uniprot_id);
+    } else if (protein.pdb_code) {
+        params.set("pdb", protein.pdb_code);
+    } else {
+        console.error("Aucun identifiant UniProt ou PDB.");
+        return;
+    }
+
+    window.location.href = "/protein_details/?" + params.toString();
 }
 
 proteinRows.addEventListener("click", function (event) {

@@ -72,14 +72,17 @@
                 id="prot"
                 name="id"
                 placeholder="Search a structure (ex: 4R5J)..."
-                maxlength="4"
                 required
                 autocomplete="off"
             >
+        <div id="search-results" class="search-results"></div>
 
         </form>
 
+
     </section>
+
+    <div id="message"></div>
 
 
     <!-- VIEWER + INFORMATIONS -->
@@ -113,6 +116,10 @@
                     <td id="info-weight">—</td>
                 </tr>
 
+                <tr>
+                    <th>Description</th>
+                    <td id="info-description">—</td>
+                </tr>
             </table>
 
         </aside>

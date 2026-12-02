@@ -19,58 +19,73 @@
   </header>
 
   <main class="page">
-    <p class="eyebrow">Protein explorer</p>
-    <h1>Explore proteins</h1>
 
-    <!-- BARRE DE RECHERCHE : choisir le champ (nom/famille, UniProt, PDB, description) puis taper -->
-    <div class="explorer-search">
-      <select id="search-field" aria-label="Search by">
-        <option value="name">Protein name</option>
-        <option value="uniprot">UniProt ID</option>
-        <option value="pdb">PDB code</option>
-        <option value="description">Description</option>
-      </select>
-      <input type="search" id="protein-search" placeholder="Search a protein, a function, a class..." aria-label="Search proteins" autocomplete="off">
+    <!-- BANDEAU : titre à gauche, recherche au milieu, compteur à droite -->
+    <div class="explorer-top">
+
+      <div class="explorer-title">
+        <p class="eyebrow">Protein explorer</p>
+        <h1>Explore proteins</h1>
+      </div>
+
+      <!-- BARRE DE RECHERCHE : choisir le champ (nom/famille, UniProt, PDB, description) puis taper -->
+      <div class="explorer-search">
+        <select id="search-field" aria-label="Search by">
+          <option value="name">Protein name</option>
+          <option value="uniprot">UniProt ID</option>
+          <option value="pdb">PDB code</option>
+          <option value="description">Description</option>
+        </select>
+        <input type="search" id="protein-search" placeholder="Search a protein, a function, a class..." aria-label="Search proteins" autocomplete="off">
+      </div>
+
+      <p class="note" id="search-status" aria-live="polite"></p>
     </div>
-
-    <p class="note" id="search-status" aria-live="polite"></p>
 
     <!-- DEUX COLONNES : filtres à gauche, résultats à droite -->
     <div class="explorer-layout">
 
-      <!-- COLONNE GAUCHE : PANNEAU DE FILTRES (comportement : partie 4) -->
+      <!-- COLONNE GAUCHE : FILTRES. Les cases famille / structure / disorder level
+           sont créées par explore_proteins.js à partir des données. -->
       <aside class="filters" aria-label="Filters">
 
         <fieldset class="filter-group">
           <legend>Protein family</legend>
-          <label><input type="checkbox" name="family" value="Dsup"> Dsup</label>
-          <label><input type="checkbox" name="family" value="CAHS"> CAHS</label>
-          <label><input type="checkbox" name="family" value="SAHS"> SAHS</label>
-          <label><input type="checkbox" name="family" value="LEA"> LEA</label>
-        </fieldset>
-
-        <fieldset class="filter-group">
-          <legend>Length (aa)</legend>
-          <label>Min <output id="length-min-value">0</output>
-            <input type="range" id="length-min" min="0" max="1000" value="0">
-          </label>
-          <label>Max <output id="length-max-value">1000</output>
-            <input type="range" id="length-max" min="0" max="1000" value="1000">
-          </label>
+          <div class="filter-options" id="family-options"></div>
         </fieldset>
 
         <fieldset class="filter-group">
           <legend>Structure</legend>
-          <label><input type="checkbox" name="structure" value="experimental"> Experimental</label>
-          <label><input type="checkbox" name="structure" value="prediction"> Prediction</label>
-          <label><input type="checkbox" name="structure" value="none"> None</label>
+          <div class="filter-options" id="structure-options"></div>
         </fieldset>
 
         <fieldset class="filter-group">
-          <legend>Disordered structure</legend>
-          <label><input type="checkbox" name="disorder" value="high"> High</label>
-          <label><input type="checkbox" name="disorder" value="medium"> Medium</label>
-          <label><input type="checkbox" name="disorder" value="low"> Low</label>
+          <legend>Length (aa)</legend>
+          <div class="range-pair">
+            <label>Min <output id="length-min-value">0</output>
+              <input type="range" id="length-min" min="0" max="1000" step="1" value="0">
+            </label>
+            <label>Max <output id="length-max-value">1000</output>
+              <input type="range" id="length-max" min="0" max="1000" step="1" value="1000">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Mass (kDa)</legend>
+          <div class="range-pair">
+            <label>Min <output id="mass-min-value">0</output>
+              <input type="range" id="mass-min" min="0" max="100" step="1" value="0">
+            </label>
+            <label>Max <output id="mass-max-value">100</output>
+              <input type="range" id="mass-max" min="0" max="100" step="1" value="100">
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="filter-group">
+          <legend>Disorder level</legend>
+          <div class="filter-options" id="disorder-options"></div>
         </fieldset>
 
       </aside>
@@ -82,21 +97,28 @@
           <button type="button" id="open-details" disabled>Open details</button>
         </div>
 
-        <!-- TABLEAU DES RÉSULTATS : lignes ajoutées par explore_proteins.js
-             (masqué tant qu'il n'y a aucun résultat) -->
-        <table class="protein-table" id="protein-table" hidden>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>UniProt ID</th>
-              <th>PDB code</th>
-              <th>Length</th>
-              <th>Mass (kDa)</th>
-              <th>Structure</th>
-            </tr>
-          </thead>
-          <tbody id="protein-rows"></tbody>
-        </table>
+        <!-- ENCART DE FAMILLE : rempli par explore_proteins.js (family_protein.json)
+             quand une famille est cochée ou recherchée ; caché sinon -->
+        <aside class="family-card" id="family-card" aria-live="polite" hidden></aside>
+
+        <!-- TABLEAU DES RÉSULTATS : lignes ajoutées par explore_proteins.js ;
+             il défile dans sa boîte, l'en-tête reste visible -->
+        <div class="table-wrap">
+          <table class="protein-table" id="protein-table" hidden>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>UniProt ID</th>
+                <th>PDB code</th>
+                <th>Length</th>
+                <th>Mass (kDa)</th>
+                <th>Structure</th>
+                <th>Disorder level</th>
+              </tr>
+            </thead>
+            <tbody id="protein-rows"></tbody>
+          </table>
+        </div>
 
         <div class="export-bar">
           <button type="button" id="export-fasta" disabled>Export FASTA</button>

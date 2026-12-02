@@ -2,36 +2,64 @@
    Page /explore_proteins/ : recherche, filtres et tableau des protéines.
 
    Chargée uniquement par static/pages/explore_proteins.html, après pages.css
-   (variables --bg / --ink / --muted / --line / --teal, en-tête, cartes, note).
+   (variables --bg / --ink / --muted / --line / --teal, en-tête, note).
    Même thème que le reste du site : fond gris clair, cartes blanches à
    bordure fine, coins arrondis 10-12 px, accent #263b48 et turquoise #458a85
    (les mêmes que styles.css).
+
+   Mise en page : la page occupe toute la largeur et toute la hauteur de la
+   fenêtre. Rien ne défile sauf le tableau (dans sa boîte) et, sur un écran
+   très bas, la colonne des filtres.
 --------------------------------------------------------------------------- */
 
 :root {
   --accent: #263b48;
 }
 
-/* pages.css limite .page à 720 px : trop étroit pour deux colonnes.
-   Cette règle ne s'applique qu'à cette page (ce fichier n'est chargé qu'ici). */
-.page { max-width: 1100px; }
 
-/* Les .note de pages.css sont écrasées par « .page p » (15 px) : on rétablit
-   le petit texte gris utilisé partout ailleurs. */
+/* 1. PAGE PLEINE LARGEUR, À LA HAUTEUR DE LA FENÊTRE */
+
+.page {
+  max-width: 1920px;
+  padding: 16px clamp(16px, 2vw, 32px) 20px;
+}
+
 .page .note { margin-top: 14px; font-size: 12px; color: #8a949e; }
 
+@media (min-width: 801px) {
+  html, body { height: 100%; }
+  body { display: flex; flex-direction: column; }
+  .page-head { flex: none; }
+  .page {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .explorer-layout { flex: 1; min-height: 340px; }
+}
 
-/* 1. BARRE DE RECHERCHE : sélecteur de champ + champ de saisie, centrée */
+
+/* 2. BANDEAU : TITRE, RECHERCHE AU MILIEU, COMPTEUR */
+
+.explorer-top {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 640px) 1fr;
+  align-items: center;
+  gap: 16px;
+}
+
+.explorer-title h1 {
+  margin-top: 4px;
+  font-size: clamp(24px, 2.4vw, 30px);
+}
 
 .explorer-search {
   display: flex;
   gap: 10px;
-  max-width: 640px;
-  margin: 22px auto 0;
 }
 
-/* Le champ vient de pages.css (input[type='search']) : on retire sa marge
-   haute, c'est le conteneur qui la porte, et on le laisse prendre la place. */
 .explorer-search input[type='search'] {
   flex: 1;
   width: auto;
@@ -51,31 +79,34 @@
   cursor: pointer;
 }
 
-/* Le statut (« 6 proteins ») est centré sous la barre */
-#search-status { text-align: center; }
+#search-status { margin: 0; text-align: right; }
 
 
-/* 2. DEUX COLONNES : filtres à gauche, résultats à droite */
+/* 3. DEUX COLONNES : filtres à gauche, résultats à droite */
 
 .explorer-layout {
   display: grid;
-  grid-template-columns: 230px minmax(0, 1fr);
-  gap: 24px;
-  align-items: start;
-  margin-top: 24px;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 20px;
+  margin-top: 16px;
 }
 
 
-/* 3. PANNEAU DE FILTRES */
+/* 4. PANNEAU DE FILTRES (compact, défile seul si l'écran est très bas) */
 
 .filters {
   display: grid;
-  gap: 12px;
+  align-content: start;
+  gap: 10px;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .filter-group {
+  min-width: 0;
   margin: 0;
-  padding: 14px 16px 16px;
+  padding: 10px 14px 12px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
@@ -90,11 +121,17 @@
   color: var(--muted);
 }
 
+.filter-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 14px;
+}
+
 .filter-group label {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 4px 0;
+  gap: 6px;
+  padding: 3px 0;
   font-size: 14px;
   color: #404b56;
   cursor: pointer;
@@ -102,7 +139,11 @@
 
 .filter-group input[type='checkbox'] { accent-color: var(--accent); }
 
-/* Longueur : libellé + valeur courante au-dessus de chaque curseur */
+.range-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
 .filter-group label:has(input[type='range']) {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -123,24 +164,56 @@
 }
 
 
-/* 4. COLONNE DES RÉSULTATS */
+/* 5. COLONNE DES RÉSULTATS */
 
-.results { min-width: 0; }
+.results {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
 
 .results-bar,
 .export-bar {
   display: flex;
+  flex: none;
   justify-content: flex-end;
   gap: 10px;
 }
-.export-bar { margin-top: 16px; }
-
-/* Les cartes provisoires gardent leur marge haute de pages.css : on aligne
-   la première sur la barre de boutons. */
-.results .cards { margin-top: 12px; }
+.export-bar { margin-top: 12px; }
 
 
-/* 5. BOUTONS (même aspect que les boutons de styles.css) */
+/* 5b. ENCART DE FAMILLE (rempli par le JS ; caché quand aucune famille) */
+
+.family-card {
+  flex: none;
+  max-height: 180px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  border-radius: 12px;
+  background: #fff;
+}
+.family-card[hidden] { display: none; }
+
+.family-card h2 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.family-card p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #404b56;
+}
+
+
+/* 6. BOUTONS (même aspect que les boutons de styles.css) */
 
 .results-bar button,
 .export-bar button {
@@ -156,7 +229,6 @@
 .results-bar button:hover:not(:disabled),
 .export-bar button:hover:not(:disabled) { background: #f4f7f8; }
 
-/* « Open details » : bouton principal, actif seulement quand une ligne est choisie */
 #open-details:not(:disabled) {
   border-color: var(--accent);
   background: var(--accent);
@@ -171,29 +243,41 @@
 }
 
 
-/* 6. TABLEAU DES PROTÉINES */
+/* 7. TABLEAU DES PROTÉINES (défile dans sa boîte, en-tête toujours visible) */
 
-.protein-table {
-  width: 100%;
-  margin-top: 12px;
-  border-collapse: separate;
-  border-spacing: 0;
+.table-wrap {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin-top: 10px;
+  overflow: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
-  overflow: hidden;
+}
+.table-wrap:has(> .protein-table[hidden]) { display: none; }
+
+.protein-table {
+  width: 100%;
+  min-width: 820px;
+  border-collapse: separate;
+  border-spacing: 0;
   font-size: 14px;
 }
 .protein-table[hidden] { display: none; }
 
 .protein-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
   padding: 12px 16px;
   border-bottom: 1px solid var(--line);
+  background: #fff;
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-align: left;
   text-transform: uppercase;
+  white-space: nowrap;
   color: var(--muted);
 }
 
@@ -204,23 +288,23 @@
 }
 .protein-table tbody tr:first-child td { border-top: 0; }
 
-/* Colonnes « Length » (4e) et « Mass » (5e) : chiffres alignés */
 .protein-table td:nth-child(4),
 .protein-table td:nth-child(5) { font-variant-numeric: tabular-nums; }
 
 .protein-table tbody tr { cursor: pointer; }
 .protein-table tbody tr:hover { background: #f4f7f8; }
 
-/* Ligne choisie (la classe « selected » sera ajoutée par le JS à la partie 4) */
 .protein-table tbody tr.selected { background: #458a8514; }
 .protein-table tbody tr.selected td:first-child { box-shadow: inset 3px 0 0 var(--teal); }
 
 
-/* 7. MOBILE : une seule colonne */
+/* 8. PETIT ÉCRAN : une seule colonne, la page défile normalement */
 
 @media (max-width: 800px) {
-  .explorer-layout { grid-template-columns: 1fr; }
-  .filters { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+  .explorer-top { grid-template-columns: 1fr; gap: 10px; }
+  #search-status { text-align: left; }
+  .explorer-layout { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .filters { overflow: visible; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
   .explorer-search { flex-wrap: wrap; }
   .explorer-search select { flex: 1 1 100%; }
 }

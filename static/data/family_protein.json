@@ -1,48 +1,50 @@
 [
   {
-    "protein_family": {
-      "acronym": "CAHS",
-      "full_name": "Cytoplasmic Abundant Heat Soluble",
-      "source_organism": "Tardigrades",
-      "studied_species": [
-        "Hypsibius exemplaris",
-        "Ramazzottius varieornatus"
-      ],
-      "main_function": "Survival of severe desiccation (anhydrobiosis)",
-      "characteristics": [
-        {
-          "property": "Intrinsically disordered proteins (IDPs)",
-          "description": "No fixed 3D structure in solution, giving them high molecular flexibility."
-        },
-        {
-          "property": "Thermosoluble",
-          "description": "Remain soluble even after exposure to heat."
-        },
-        {
-          "property": "Taxonomic specificity",
-          "description": "Found only in tardigrades."
-        }
-      ],
-      "mechanism": {
-        "process": "Reversible formation of a fibrous hydrogel upon water loss",
-        "example_proteins": [
-          "CAHS-8",
-          "CAHS D"
-        ],
-        "protection_mode": "Physical encapsulation and stabilization of biomolecules and cellular structures rather than simple water retention.",
-        "reversibility": "Disassembly of the fibrous network upon rehydration, with a return to normal cell function."
+    "acronym": "CAHS",
+    "full_name": "Cytosolic Abundant Heat Soluble",
+    "source_organism": "Tardigrades",
+    "studied_species": [
+      "Hypsibius exemplaris",
+      "Ramazzottius varieornatus"
+    ],
+    "main_function": "Survival of severe desiccation (anhydrobiosis)",
+    "characteristics": [
+      {
+        "property": "Intrinsically disordered proteins (IDPs)",
+        "description": "No fixed 3D structure in solution, giving them high molecular flexibility."
       },
-      "applications": [
-        {
-          "field": "Biotechnology and preservation",
-          "goal": "Dry-stabilize sensitive biological molecules without refrigeration (e.g. therapeutic proteins, coagulation factor VIII) or improve cell resistance to freezing."
-        },
-        {
-          "field": "Cell engineering",
-          "goal": "Heterologous expression in yeasts or human cells to increase tolerance to osmotic stress and desiccation."
-        }
-      ]
-    }
+      {
+        "property": "Thermosoluble",
+        "description": "Remain soluble even after exposure to heat."
+      },
+      {
+        "property": "Taxonomic specificity",
+        "description": "Found only in tardigrades."
+      }
+    ],
+    "mechanism": {
+      "process": "Reversible formation of a fibrous hydrogel upon water loss",
+      "example_proteins": [
+        "CAHS-8",
+        "CAHS D"
+      ],
+      "protection_mode": "Physical encapsulation and stabilization of biomolecules and cellular structures rather than simple water retention.",
+      "reversibility": "Disassembly of the fibrous network upon rehydration, with a return to normal cell function."
+    },
+    "applications": [
+      {
+        "field": "Biotechnology and preservation",
+        "goal": "Dry-stabilize sensitive biological molecules without refrigeration (e.g. therapeutic proteins, coagulation factor VIII) or improve cell resistance to freezing."
+      },
+      {
+        "field": "Cell engineering",
+        "goal": "Heterologous expression in yeasts or human cells to increase tolerance to osmotic stress and desiccation."
+      }
+    ],
+    "protein_names": [
+      "CAHS-1",
+      "CAHS-8"
+    ]
   },
   {
     "acronym": "Dsup",
@@ -80,6 +82,9 @@
         "field": "Cell engineering and longevity",
         "goal": "Expression in human cells, yeasts or C. elegans to reduce oxidative DNA damage and increase stress resistance."
       }
+    ],
+    "protein_names": [
+      "Dsup"
     ]
   },
   {
@@ -115,6 +120,9 @@
         "field": "Biotechnology and microbiology",
         "goal": "Improve desiccation tolerance in bacteria of interest (e.g. Rhizobium tropici, E. coli) or stabilize liposomes."
       }
+    ],
+    "protein_names": [
+      "SAHS-1"
     ]
   },
   {
@@ -154,6 +162,39 @@
         "field": "Cryopreservation and freeze-drying",
         "goal": "Stabilization of enzymes, biomolecules and cells subjected to cold or drying."
       }
+    ],
+    "protein_names": [
+      "RvLEAM",
+      "MIRA8_c11410"
+    ]
+  },
+  {
+    "acronym": "Glycosyltransferase",
+    "full_name": "Glycosyltransferase (trehalose-phosphate synthase)",
+    "source_organism": "Widespread (bacteria, fungi, plants, animals)",
+    "studied_species": [],
+    "main_function": "Synthesis of trehalose, a sugar linked to cellular vitrification during desiccation",
+    "characteristics": [
+      {
+        "property": "Enzyme (UDP-forming)",
+        "description": "Alpha,alpha-trehalose-phosphate synthase, which catalyzes the first step of trehalose biosynthesis."
+      },
+      {
+        "property": "Not tardigrade-specific",
+        "description": "A conserved enzyme family; the 3D model in this project uses the homologous structure PDB 5HVM."
+      }
+    ],
+    "mechanism": {
+      "process": "Production of trehalose, which can help vitrify the cell interior during water loss",
+      "example_proteins": [
+        "TPS1"
+      ],
+      "protection_mode": "Indirect: contributes sugar glass formation that stabilizes cellular components.",
+      "reversibility": "Trehalose can be metabolized again after rehydration."
+    },
+    "applications": [],
+    "protein_names": [
+      "TPS1"
     ]
   }
 ]

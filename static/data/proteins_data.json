@@ -5,14 +5,14 @@
     "family": "Dsup",
     "uniprot_id": "P0DOW4",
     "pdb_id": "9D3K",
-    "length_aa": 445,
+    "length": 445,
     "molecular_weight_kda": 42.84,
-    "structure_type": "Experimental",
-    "disorder_level": "Eleve",
-    "localization": "Noyau",
+    "structure_type": "experimental",
+    "disorder": "high",
+    "localization": "Nucleus",
     "log2_fc": 2.45,
     "adj_p_value": 1e-05,
-    "status": "Sur-exprimee",
+    "status": "overexpressed",
     "active_conditions": [
       "radiation",
       "desiccation"
@@ -26,19 +26,19 @@
     "family": "CAHS",
     "uniprot_id": "J7M799",
     "pdb_id": "",
-    "length_aa": 227,
+    "length": 227,
     "molecular_weight_kda": 25.4,
-    "structure_type": "Prediction",
-    "disorder_level": "Eleve",
+    "structure_type": "prediction",
+    "disorder": "high",
     "localization": "Cytosol",
     "log2_fc": 2.9,
     "adj_p_value": 5e-06,
-    "status": "Sur-exprimee",
+    "status": "overexpressed",
     "active_conditions": [
       "desiccation"
     ],
     "sequence": "MPYEKHVEQTVVEKTEQPGHSSTHHAPAQRTVAREQEEVVHKEFTHTDIRVPHIDAPPPIIAASAVGLAEEIVSHGFQASAARISGASTEVDMRPSPKLAEEARRDAERYQKEHEMINRQAEATLQKKAEEYRHQTEAEAEKIRRELEKQHERDIQFRKDLIDQTIEKQKREVDLEAKMAKRELDREAQLAKEALERSRMATNVEVTLDTAAGHTVSGGTTVSSVDKVETVRERKHH",
-    "description": "Protéine cytosolique thermostable de Ramazzottius varieornatus fortement sur-exprimée lors de l'anhydrobiose pour stabiliser le milieu intracellulaire."
+    "description": "A thermostable cytosolic protein from Ramazzottius varieornatus that is strongly upregulated during anhydrobiosis and helps stabilize the intracellular environment."
   },
   {
     "name": "CAHS-8",
@@ -46,19 +46,19 @@
     "family": "CAHS",
     "uniprot_id": "",
     "pdb_id": "9RKP",
-    "length_aa": 225,
+    "length": 225,
     "molecular_weight_kda": 25.1,
-    "structure_type": "Experimental",
-    "disorder_level": "Eleve",
+    "structure_type": "experimental",
+    "disorder": "high",
     "localization": "Cytosol",
     "log2_fc": 3.12,
     "adj_p_value": 2e-06,
-    "status": "Sur-exprimee",
+    "status": "overexpressed",
     "active_conditions": [
       "desiccation"
     ],
     "sequence": "MSGRNVESHMERNEKVVVNNSGHADVKKQQQQVEHTEFTHTEVKAPLIHPAPPIISTGAAGLAEEIVGQGFTASAARISGGTAEIHLQPSAAMTEEARRDQERYRQEQESIAKQQEREMEKKTEAYRKTAEAEAEKIRKELEKQHARDVEFRKDLIESTIDRQKREVDLEAKMAKRELDREGQLAKEALERSRLATNVEVNFDSAAGHTVSGGTTVSTSDKMEIKRN",
-    "description": "Protéine de Hypsibius exemplaris (structure PDB 9RKP) s'auto-assemblant en réseau de filaments (gel moléculaire) dans le cytosol pour empêcher l'effondrement cellulaire sous déshydratation extrême."
+    "description": "A protein from Hypsibius exemplaris (PDB structure 9RKP) that self-assembles into a filamentous network (molecular gel) in the cytosol to prevent cellular collapse under extreme dehydration."
   },
   {
     "name": "SAHS-1",
@@ -66,19 +66,19 @@
     "family": "SAHS",
     "uniprot_id": "J7M1J9",
     "pdb_id": "4R5J",
-    "length_aa": 196,
+    "length": 196,
     "molecular_weight_kda": 21.5,
-    "structure_type": "Experimental",
-    "disorder_level": "Moyen",
-    "localization": "Milieu extracellulaire",
+    "structure_type": "experimental",
+    "disorder": "medium",
+    "localization": "Extracellular environment",
     "log2_fc": 1.85,
     "adj_p_value": 0.0004,
-    "status": "Sur-exprimee",
+    "status": "overexpressed",
     "active_conditions": [
       "desiccation"
     ],
     "sequence": "",
-    "description": "Protéine sécrétée thermostable de Ramazzottius varieornatus (structure PDB 4R5J en tonneau bêta) protégeant les composants extracellulaires en anhydrobiose."
+    "description": "A thermostable secreted protein from Ramazzottius varieornatus (PDB structure 4R5J, featuring a beta-barrel fold) that protects extracellular components during anhydrobiosis."
   },
   {
     "name": "RvLEAM",
@@ -86,19 +86,19 @@
     "family": "LEA",
     "uniprot_id": "A0A0E4AVP3",
     "pdb_id": "",
-    "length_aa": 230,
+    "length": 230,
     "molecular_weight_kda": 24.8,
-    "structure_type": "Prediction",
-    "disorder_level": "Eleve",
-    "localization": "Mitochondrie",
+    "structure_type": "prediction",
+    "disorder": "high",
+    "localization": "Mitochondrion",
     "log2_fc": 1.95,
     "adj_p_value": 8e-05,
-    "status": "Sur-exprimee",
+    "status": "overexpressed",
     "active_conditions": [
       "desiccation"
     ],
     "sequence": "MFLARNAGRAGYRGVVAYQQAASFSVSSAKAAGSRSSGGSDAGDYAREAAEHAKAGLKDLKNEASWKAKGVANQAAGAFERAKDTVKEGVHDMKRSGSRVFEQGQEEVEAGAQHAKAGYQSAKNAAQDTAATLKDKAGSAWNQAKHVVEDKGEDVVEAVKDTASKVWGKAKHVAEDVKENAQSPGGIADKASDVWSAAKDKAADVLSGAKHTAENLAHKAQAAIHDATASSGSQSQSQSQSQYRQGQQQGRQDQQQSKSQWGQTSPQSPDGFRPQAGQGPQGGKGPGQAGGRR",
-    "description": "Protéine LEA mitochondriale de Ramazzottius varieornatus prévenant l'agrégation des protéines mitochondriales lors de la dessiccation."
+    "description": "A mitochondrial LEA protein from Ramazzottius varieornatus that prevents the aggregation of mitochondrial proteins during desiccation."
   },
   {
     "name": "MIRA8_c11410",
@@ -106,59 +106,39 @@
     "family": "LEA",
     "uniprot_id": "",
     "pdb_id": "",
-    "length_aa": 752,
+    "length": 752,
     "molecular_weight_kda": 82.0,
-    "structure_type": "Aucune",
-    "disorder_level": "Eleve",
+    "structure_type": "none",
+    "disorder": "high",
     "localization": "Cytosol",
     "log2_fc": -1.38,
     "adj_p_value": 9e-07,
-    "status": "Sous-exprimee",
+    "status": "underexpressed",
     "active_conditions": [
       "desiccation"
     ],
     "sequence": "",
-    "description": "Protéine de la famille LEA identifiée dans les études transcriptomiques de cryptobiose chez le tardigrade (sous-exprimée avec log2FC = -1.38)."
+    "description": "A protein belonging to the LEA family, identified in transcriptomic studies of cryptobiosis in tardigrades (downregulated, with a log2FC of -1.38)."
   },
   {
-    "name": "TPS (Modèle 5HVM)",
-    "full_name": "Alpha, alpha-trehalose-phosphate synthase (UDP-forming)",
-    "family": "Metabolisme",
+    "name": "TPS1",
+    "full_name": "Alpha,alpha-trehalose-phosphate synthase (UDP-forming)",
+    "family": "Glycosyltransferase",
     "uniprot_id": "",
     "pdb_id": "5HVM",
-    "length_aa": 515,
+    "length": 515,
     "molecular_weight_kda": 57.99,
-    "structure_type": "Experimental",
-    "disorder_level": "Faible",
+    "structure_type": "experimental",
+    "disorder": "low",
     "localization": "Cytosol",
     "log2_fc": 1.62,
     "adj_p_value": 0.0012,
-    "status": "Sur-exprimee",
+    "status": "overexpressed",
     "active_conditions": [
       "desiccation",
-      "cryobiose"
+      "cryobiosis"
     ],
     "sequence": "MPSLENSTQNEARLLLVSNRLPITIKRSEDGKYDFSMSSGGLVSGLSGLSKSTTFQWYGWPGLEVPEEEIPVVKQRLKDEYGAIPVFIDDELADRHYNGFSNSILWPLFHYHPGEITFDESAWEAYKEANRLFAKAVAKEVQDGDLIWVHDYHLMLLPEMLREEIGDSKENVKIGFFLHTPFPSSEIYRILPVRNELLLGVLHCDLIGFHTYDYTRHFLSACSRLLGLATTPNGIEFQGKVIACGAFPIGIDPEKFQEGLKKEKVQKRIAQLEQKFQGVKLMVGVDRLDYIKGVPQKLHALEVFLSDHPEWVGKVVLVQVAVPSRQDVEEYQNLRAVVNELVGRINGKFGTVEFMPIHFLHKSVNFDELIALYAVSDACIVSSTRDGMNLVAYEYIASQQKRHGVLVLSEFAGAAQSLNGSIIINPWNTEELAGAYQEAVTMSDEQRALNFSKLDKYVNKYTSAFWGQSFVTELNRISAHSAGKFQSRKAKLPESADAEKPMNGSGESEESQTTQ",
-    "description": "Enzyme de synthèse du tréhalose impliquée dans la vitrification cellulaire. Structure 3D illustrée via l'homologue expérimental PDB 5HVM."
-  },
-  {
-    "name": "test",
-    "full_name": "fgfgfgfgfgfg",
-    "family": "CGDGDGDG",
-    "uniprot_id": "PODOW3",
-    "pdb_id": "FFJD",
-    "length_aa": 345,
-    "molecular_weight_kda": 40.0,
-    "structure_type": "Prediction",
-    "disorder_level": "3",
-    "localization": "tro",
-    "log2_fc": 2.0,
-    "adj_p_value": 0.05,
-    "status": "Overexpressed",
-    "active_conditions": [
-      "radiation"
-    ],
-    "sequence": "AAAAHAHHAHAGAGAGAGAGGAJGAAGAA",
-    "description": "Enzyme de synthèse du tréhalose impliquée dans la vitrification cellulaire. Structure 3D illustrée via l'homologue expérimental PDB 5HVM"
+    "description": "A trehalose-synthesizing enzyme involved in cellular vitrification. Its 3D structure is represented using the experimentally determined structure of the homologous protein in PDB entry 5HVM."
   }
 ]

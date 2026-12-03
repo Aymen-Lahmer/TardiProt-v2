@@ -1,0 +1,13 @@
+gene_id,famille,normal_ua,cryptobiosis_ua,p_value,source
+CAHS_11,CAHS,125,380,0.0012,simulated_add_on
+CAHS_12,CAHS,480,190,0.006,simulated_add_on
+CAHS_13,CAHS,250,265,0.72,simulated_add_on
+SAHS_11,SAHS,210,490,0.004,simulated_add_on
+SAHS_12,SAHS,620,240,0.0025,simulated_add_on
+SAHS_13,SAHS,330,310,0.61,simulated_add_on
+LEAM_11,LEAM,95,290,0.0008,simulated_add_on
+LEAM_12,LEAM,510,260,0.018,simulated_add_on
+LEAM_13,LEAM,180,195,0.48,simulated_add_on
+Dsup_11,Dsup,150,410,0.003,simulated_add_on
+Dsup_12,Dsup,720,280,0.001,simulated_add_on
+Dsup_13,Dsup,440,460,0.83,simulated_add_on

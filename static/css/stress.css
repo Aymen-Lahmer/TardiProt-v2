@@ -1,0 +1,69 @@
+/* Stress response page — extends pages.css without modifying other pages. */
+.stress-page { max-width: 1080px; --normal: #547b9e; --crypto: #458a85; --neutral: #a6afb8; }
+.stress-page .condition-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 28px 0 16px; }
+.stress-page .condition { border-top: 3px solid var(--normal); padding: 18px 20px; }
+.stress-page .condition.crypto { border-top-color: var(--crypto); }
+.stress-page .condition h2 { margin-top: 8px; font-size: 19px; letter-spacing: -.4px; }
+.stress-page .condition p { margin-top: 5px; color: var(--muted); }
+.stress-page .plot-card, .stress-page .detail-card, .stress-page .table-card { padding: clamp(14px, 3vw, 24px); margin-top: 16px; }
+.plot-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.stress-page .plot-head h2 { font-size: 20px; letter-spacing: -.5px; margin-top: 5px; }
+.dataset-tag { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 11px; color: var(--muted); }
+.controls { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:12px; margin:22px 0 16px; }
+.controls label { display:flex; flex-direction:column; gap:8px; font-size:11px; font-weight:500; color:#515d69; }
+.controls label:last-child { display:block; }
+.controls select, .table-card button { border:1px solid var(--line); border-radius:8px; padding:9px 10px; background:#fff; font:inherit; font-size:12px; color:var(--ink); cursor:pointer; }
+.controls input { display:block; width:100%; margin-top:12px; accent-color:var(--teal); }
+.controls output { font-variant-numeric:tabular-nums; color:var(--teal); }
+.direction { display:flex; justify-content:space-between; gap:12px; padding:10px 0 0; font-size:11px; font-weight:500; }
+.direction span:first-child { color:var(--normal); }
+.direction span:last-child { color:var(--crypto); text-align:right; }
+.plot { width:100%; position:relative; }
+.plot svg { display:block; width:100%; height:auto; overflow:visible; }
+.plot text { font-family:inherit; font-size:12px; fill:var(--muted); }
+.plot .axis-label { font-size:13px; fill:var(--ink); }
+.plot circle { cursor:pointer; stroke:white; stroke-width:1.5; transition:r .12s; }
+.plot circle:hover, .plot circle:focus { r:7.5; stroke:#20242b; stroke-width:1.5; outline:none; }
+.plot circle.selected { stroke:#20242b; stroke-width:2; }
+.legend { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 20px; margin-top:8px; font-size:11px; color:var(--muted); }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.legend b { font-weight:600; color:var(--ink); }
+.legend .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+.normal-dot,.normal-bar { background:var(--normal); }
+.crypto-dot,.crypto-bar { background:var(--crypto); }
+.neutral-dot { background:var(--neutral); }
+.stress-page .plot-card .note { font-size:11px; color:var(--muted); }
+.abundance-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
+.abundance-grid strong { font-size:21px; display:block; margin-top:7px; font-weight:600; font-variant-numeric:tabular-nums; }
+.track { height:8px; background:#edf0f1; border-radius:5px; overflow:hidden; margin-top:10px; }
+.track div { height:100%; border-radius:5px; }
+.detail-stats { display:flex; flex-wrap:wrap; gap:12px 26px; border-top:1px solid var(--line); padding-top:14px; margin-top:20px; font-size:12px; color:var(--muted); }
+.detail-stats b { color:var(--ink); margin-left:6px; font-weight:500; font-variant-numeric:tabular-nums; }
+.table-card button:hover { background:#f3f4f4; }
+.table-scroll { max-height:310px; overflow:auto; margin-top:16px; }
+.table-card table { width:100%; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.table-card th,.table-card td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); }
+.table-card th { position:sticky; top:0; background:#f3f4f4; font-weight:500; color:var(--muted); }
+.table-card th:nth-child(-n+2),.table-card td:nth-child(-n+2) { text-align:left; }
+.table-card td button { border:0; padding:0; background:none; color:#537a89; font-weight:500; }
+.table-card tr.active td { background:#edf4f3; }
+.stress-page .method p { font-size:12px; color:var(--muted); }
+@media(max-width:720px) { .controls { grid-template-columns:repeat(2,minmax(0,1fr)); } .plot text { font-size:16px; } .plot .axis-label { font-size:17px; } }
+@media(max-width:410px) { .condition-grid { gap:8px!important; } .stress-page .condition { padding:12px; } .stress-page .condition h2 { font-size:16px; } .direction { font-size:10px; } }
+
+/* Dataset import — same visual language as the existing cards. */
+.stress-page .import-card { padding:clamp(14px,3vw,24px); margin-top:16px; }
+.import-controls { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto; gap:12px; align-items:end; margin-top:18px; }
+.import-controls label { display:flex; flex-direction:column; gap:8px; font-size:11px; font-weight:500; color:#515d69; min-width:0; }
+.import-controls input,.import-controls select,.import-controls button,.import-links button { font:inherit; font-size:12px; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 10px; background:white; min-width:0; }
+.import-controls input { width:100%; }
+.import-controls button { background:var(--teal); color:white; cursor:pointer; padding:11px 16px; }
+.import-controls button:disabled { opacity:.5; cursor:wait; }
+.import-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.import-links button { color:#537a89; cursor:pointer; }
+.import-links button:hover { background:#f3f4f4; }
+.stress-page .import-message { font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
+.stress-page .import-message[data-kind="error"] { color:#a34b42; }
+.stress-page .import-message[data-kind="success"] { color:#326e69; }
+.stress-page .import-card code { font-size:11px; overflow-wrap:anywhere; }
+@media(max-width:720px) { .import-controls { grid-template-columns:1fr; } }

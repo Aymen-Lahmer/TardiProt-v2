@@ -4,17 +4,64 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f3f4f4" />
-  <title>Stress response</title>
+  <title>Stress response · TardiProt</title>
   <link rel="icon" href="/static/favicon.svg" />
   <link rel="stylesheet" href="/static/css/pages.css" />
+  <link rel="stylesheet" href="/static/css/stress.css" />
 </head>
 <body>
   <header class="page-head">
     <a class="brand" href="/">TardiProt <span class="badge">3D</span></a>
     <a class="back" href="/" target="_blank" rel="noopener">Open the viewer ↗</a>
   </header>
-
-  <main class="page">
+  <main class="page stress-page">
+    <div class="eyebrow">Proteomics / Stress response</div>
+    <h1>Normal metabolism vs. cryptobiosis</h1>
+    <p>Explore differential protein abundance across tardigrade protein families. Import your own differential abundance results to explore new datasets.</p>
+    <div class="condition-grid">
+      <article class="card condition normal"><div class="eyebrow">Reference · Condition 01</div><h2>Normal metabolism</h2><p>Active state · Baseline abundance</p></article>
+      <article class="card condition crypto"><div class="eyebrow">Comparison · Condition 02</div><h2>Cryptobiosis</h2><p>Stress state · Relative abundance</p></article>
+    </div>
+    <section class="card import-card" aria-label="Import protein data">
+      <div class="plot-head"><div><div class="eyebrow">Data management</div><h2>Import protein data</h2></div><span class="dataset-tag" id="dataset-count">40 proteins</span></div>
+      <p>Upload a CSV with protein identifiers, families, mean abundance in both conditions and raw p-values.</p>
+      <form id="import-form" class="import-controls">
+        <label>CSV file<input id="csv-file" type="file" accept=".csv,text/csv,text/plain" required></label>
+        <label>Import mode<select id="import-mode"><option value="replace">Replace current dataset</option><option value="append">Add to current dataset</option></select></label>
+        <button type="submit" id="import-button">Import CSV</button>
+      </form>
+      <div class="import-links"><button type="button" id="template">Download example CSV ↓</button><button type="button" id="reset-data">Restore simulated dataset</button></div>
+      <p class="note">Required columns: <code>gene_id,famille,normal_ua,cryptobiosis_ua,p_value</code>. Comma or semicolon separators accepted. Raw p-values must be supplied (not inferred from two means). Log2 fold changes and BH-adjusted p-values are recalculated.</p>
+      <p class="import-message" id="import-message" role="status" aria-live="polite">No file imported. Changes are local to this page and reset on reload.</p>
+    </section>
+    <section class="card plot-card" aria-label="Differential protein abundance">
+      <div class="plot-head"><div><div class="eyebrow">Differential abundance</div><h2>Volcano plot</h2></div><span class="dataset-tag" id="dataset-tag">Simulated dataset</span></div>
+      <div class="controls">
+        <label>Protein family<select id="family"><option value="all">All families</option><option>CAHS</option><option>SAHS</option><option>LEAM</option><option>Dsup</option></select></label>
+        <label>Significance<select id="metric"><option value="p">Raw p-value</option><option value="q">Adjusted p-value (BH)</option></select></label>
+        <label>Significance cutoff<select id="alpha"><option value="0.05">0.05</option><option value="0.01">0.01</option><option value="0.001">0.001</option></select></label>
+        <label>|Log2 fold change| ≥ <output id="fc-value">0.50</output><input id="fc" type="range" min="0" max="1.5" step="0.05" value="0.5"></label>
+      </div>
+      <div class="direction"><span>← Higher in normal metabolism</span><span>Higher in cryptobiosis →</span></div>
+      <div id="plot" class="plot" aria-label="Volcano plot"></div>
+      <div class="legend" aria-label="Plot legend"><span><i class="dot normal-dot"></i>Higher in normal <b id="count-down">0</b></span><span><i class="dot neutral-dot"></i>Below thresholds <b id="count-neutral">0</b></span><span><i class="dot crypto-dot"></i>Higher in cryptobiosis <b id="count-up">0</b></span></div>
+      <p class="note">Hover or select a point to inspect a protein. Dashed lines indicate the selected thresholds.</p>
+    </section>
+    <section class="card detail-card" aria-live="polite">
+      <div class="plot-head"><div><div class="eyebrow">Selected protein</div><h2 id="selected-name">—</h2></div><span id="selected-status" class="dataset-tag"></span></div>
+      <div class="abundance-grid">
+        <div><div class="eyebrow">Normal metabolism</div><strong id="normal-value">—</strong><div class="track"><div id="normal-bar" class="normal-bar"></div></div></div>
+        <div><div class="eyebrow">Cryptobiosis</div><strong id="crypto-value">—</strong><div class="track"><div id="crypto-bar" class="crypto-bar"></div></div></div>
+      </div>
+      <div class="detail-stats"><span>Log2 fold change <b id="selected-fc">—</b></span><span>p-value <b id="selected-p">—</b></span><span>Adjusted p-value <b id="selected-q">—</b></span></div>
+    </section>
+    <section class="card table-card">
+      <div class="plot-head"><div><div class="eyebrow">Dataset</div><h2>Protein abundance</h2></div><button id="download" type="button">Download CSV ↓</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Protein</th><th>Family</th><th>Normal (AU)</th><th>Cryptobiosis (AU)</th><th>Log2 FC</th><th>p-value</th><th>Adjusted p</th></tr></thead><tbody id="protein-rows"></tbody></table></div>
+    </section>
+    <section class="method"><h2>About the data</h2><p id="data-method">The 40 protein identifiers and both condition means come from the original simulated CSV files. Five synthetic replicates per condition and protein were generated around each original mean (sample CV drawn between 8% and 30%, seed 42). Two-sided Welch t-tests and Benjamini–Hochberg correction across all 40 proteins provide illustrative p-values. Log2 fold change = log2(cryptobiosis / normal). Abundance is in arbitrary units (AU).</p><p id="data-warning"><strong>Demonstration only.</strong> Neither protein identifiers, replicates nor significance values are experimental evidence of cryptobiosis-related changes.</p></section>
   </main>
+  <script src="/static/js/stress_data.js"></script>
+  <script src="/static/js/stress.js"></script>
 </body>
 </html>

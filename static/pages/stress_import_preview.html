@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f4f4" />
+  <title>Stress response · TardiProt</title>
+  
+  <style>
+/* ---------------------------------------------------------------------------
+   Base commune des pages secondaires (explore_proteins, protein_details, stress).
+   Autonome : ces pages ne chargent ni Three.js ni la scène.
+
+   Contient les éléments partagés : en-tête, titres, barre de recherche
+   (input[type='search']), cartes (.cards / .card). Le viewer Mol* et son menu
+   déroulant vivent dans protein_details.css, chargé par la seule page
+   /protein_details/.
+--------------------------------------------------------------------------- */
+
+:root {
+  --bg: #f3f4f4;
+  --ink: #20242b;
+  --muted: #737d89;
+  --line: #18253618;
+  --teal: #458a85;
+  font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scrollbar-gutter: stable; }
+body { margin: 0; background: var(--bg); color: var(--ink); -webkit-font-smoothing: antialiased; }
+h1, h2, p, dl, dd { margin: 0; }
+a { color: inherit; }
+a:focus-visible, input:focus-visible, button:focus-visible {
+  outline: 2px solid #538d9a;
+  outline-offset: 3px;
+}
+
+.page-head {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px clamp(16px, 5vw, 40px);
+  border-bottom: 1px solid var(--line);
+  background: #f3f4f4e8;
+  backdrop-filter: blur(12px);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.6px;
+  text-decoration: none;
+}
+.badge {
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 500;
+  color: #697782;
+}
+.back { font-size: 12px; color: #537a89; text-decoration: none; }
+.back:hover { text-decoration: underline; }
+
+.page { max-width: 720px; margin: 0 auto; padding: clamp(36px, 7vw, 64px) clamp(16px, 5vw, 40px) 96px; }
+.eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page h1 {
+  margin-top: 10px;
+  font-size: clamp(28px, 5vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.page h2 {
+  margin-top: 36px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.page p { margin-top: 14px; font-size: 15px; line-height: 1.7; color: #404b56; }
+.page p a { color: #537a89; }
+.page code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+.page kbd {
+  padding: 0 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+  padding: 0;
+}
+.grid > div {
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+.grid dt { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a949e; }
+.grid dd { margin-top: 4px; font-size: 17px; font-variant-numeric: tabular-nums; }
+
+.source-link { display: block; margin-top: 12px; font-size: 13px; color: #537a89; text-decoration: none; }
+.source-link:hover { text-decoration: underline; }
+
+/* Barre de recherche partagée par /explore_proteins/ et /protein_details/. */
+input[type='search'] {
+  width: 100%;
+  height: 46px;
+  margin-top: 22px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  font: inherit;
+  font-size: 15px;
+}
+input[type='search']::-webkit-search-cancel-button { display: none; }
+
+.cards { display: grid; gap: 12px; margin-top: 16px; }
+.card { padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.card h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.card .meta { margin-top: 6px; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #8a949e; }
+.card p { margin-top: 10px; font-size: 13px; line-height: 1.65; }
+.card-link { display: inline-block; margin-top: 12px; font-size: 12px; color: #537a89; text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
+a.card { display: block; text-decoration: none; }
+a.card:hover { border-color: #18253640; }
+.note { margin-top: 14px; font-size: 12px; color: #8a949e; }
+
+</style>
+  <style>
+/* Stress response page — extends pages.css without modifying other pages. */
+.stress-page { max-width: 1080px; --normal: #547b9e; --crypto: #458a85; --neutral: #a6afb8; }
+.stress-page .condition-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 28px 0 16px; }
+.stress-page .condition { border-top: 3px solid var(--normal); padding: 18px 20px; }
+.stress-page .condition.crypto { border-top-color: var(--crypto); }
+.stress-page .condition h2 { margin-top: 8px; font-size: 19px; letter-spacing: -.4px; }
+.stress-page .condition p { margin-top: 5px; color: var(--muted); }
+.stress-page .plot-card, .stress-page .detail-card, .stress-page .table-card { padding: clamp(14px, 3vw, 24px); margin-top: 16px; }
+.plot-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.stress-page .plot-head h2 { font-size: 20px; letter-spacing: -.5px; margin-top: 5px; }
+.dataset-tag { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 11px; color: var(--muted); }
+.controls { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:12px; margin:22px 0 16px; }
+.controls label { display:flex; flex-direction:column; gap:8px; font-size:11px; font-weight:500; color:#515d69; }
+.controls label:last-child { display:block; }
+.controls select, .table-card button { border:1px solid var(--line); border-radius:8px; padding:9px 10px; background:#fff; font:inherit; font-size:12px; color:var(--ink); cursor:pointer; }
+.controls input { display:block; width:100%; margin-top:12px; accent-color:var(--teal); }
+.controls output { font-variant-numeric:tabular-nums; color:var(--teal); }
+.direction { display:flex; justify-content:space-between; gap:12px; padding:10px 0 0; font-size:11px; font-weight:500; }
+.direction span:first-child { color:var(--normal); }
+.direction span:last-child { color:var(--crypto); text-align:right; }
+.plot { width:100%; position:relative; }
+.plot svg { display:block; width:100%; height:auto; overflow:visible; }
+.plot text { font-family:inherit; font-size:12px; fill:var(--muted); }
+.plot .axis-label { font-size:13px; fill:var(--ink); }
+.plot circle { cursor:pointer; stroke:white; stroke-width:1.5; transition:r .12s; }
+.plot circle:hover, .plot circle:focus { r:7.5; stroke:#20242b; stroke-width:1.5; outline:none; }
+.plot circle.selected { stroke:#20242b; stroke-width:2; }
+.legend { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 20px; margin-top:8px; font-size:11px; color:var(--muted); }
+.legend span { display:inline-flex; align-items:center; gap:6px; }
+.legend b { font-weight:600; color:var(--ink); }
+.legend .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+.normal-dot,.normal-bar { background:var(--normal); }
+.crypto-dot,.crypto-bar { background:var(--crypto); }
+.neutral-dot { background:var(--neutral); }
+.stress-page .plot-card .note { font-size:11px; color:var(--muted); }
+.abundance-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
+.abundance-grid strong { font-size:21px; display:block; margin-top:7px; font-weight:600; font-variant-numeric:tabular-nums; }
+.track { height:8px; background:#edf0f1; border-radius:5px; overflow:hidden; margin-top:10px; }
+.track div { height:100%; border-radius:5px; }
+.detail-stats { display:flex; flex-wrap:wrap; gap:12px 26px; border-top:1px solid var(--line); padding-top:14px; margin-top:20px; font-size:12px; color:var(--muted); }
+.detail-stats b { color:var(--ink); margin-left:6px; font-weight:500; font-variant-numeric:tabular-nums; }
+.table-card button:hover { background:#f3f4f4; }
+.table-scroll { max-height:310px; overflow:auto; margin-top:16px; }
+.table-card table { width:100%; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.table-card th,.table-card td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); }
+.table-card th { position:sticky; top:0; background:#f3f4f4; font-weight:500; color:var(--muted); }
+.table-card th:nth-child(-n+2),.table-card td:nth-child(-n+2) { text-align:left; }
+.table-card td button { border:0; padding:0; background:none; color:#537a89; font-weight:500; }
+.table-card tr.active td { background:#edf4f3; }
+.stress-page .method p { font-size:12px; color:var(--muted); }
+@media(max-width:720px) { .controls { grid-template-columns:repeat(2,minmax(0,1fr)); } .plot text { font-size:16px; } .plot .axis-label { font-size:17px; } }
+@media(max-width:410px) { .condition-grid { gap:8px!important; } .stress-page .condition { padding:12px; } .stress-page .condition h2 { font-size:16px; } .direction { font-size:10px; } }
+
+/* Dataset import — same visual language as the existing cards. */
+.stress-page .import-card { padding:clamp(14px,3vw,24px); margin-top:16px; }
+.import-controls { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto; gap:12px; align-items:end; margin-top:18px; }
+.import-controls label { display:flex; flex-direction:column; gap:8px; font-size:11px; font-weight:500; color:#515d69; min-width:0; }
+.import-controls input,.import-controls select,.import-controls button,.import-links button { font:inherit; font-size:12px; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 10px; background:white; min-width:0; }
+.import-controls input { width:100%; }
+.import-controls button { background:var(--teal); color:white; cursor:pointer; padding:11px 16px; }
+.import-controls button:disabled { opacity:.5; cursor:wait; }
+.import-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.import-links button { color:#537a89; cursor:pointer; }
+.import-links button:hover { background:#f3f4f4; }
+.stress-page .import-message { font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
+.stress-page .import-message[data-kind="error"] { color:#a34b42; }
+.stress-page .import-message[data-kind="success"] { color:#326e69; }
+.stress-page .import-card code { font-size:11px; overflow-wrap:anywhere; }
+@media(max-width:720px) { .import-controls { grid-template-columns:1fr; } }
+
+</style>
+</head>
+<body>
+  <header class="page-head">
+    <a class="brand" href="/">TardiProt <span class="badge">3D</span></a>
+    <a class="back" href="/" target="_blank" rel="noopener">Open the viewer ↗</a>
+  </header>
+  <main class="page stress-page">
+    <div class="eyebrow">Proteomics / Stress response</div>
+    <h1>Normal metabolism vs. cryptobiosis</h1>
+    <p>Explore differential protein abundance across tardigrade protein families. Import your own differential abundance results to explore new datasets.</p>
+    <div class="condition-grid">
+      <article class="card condition normal"><div class="eyebrow">Reference · Condition 01</div><h2>Normal metabolism</h2><p>Active state · Baseline abundance</p></article>
+      <article class="card condition crypto"><div class="eyebrow">Comparison · Condition 02</div><h2>Cryptobiosis</h2><p>Stress state · Relative abundance</p></article>
+    </div>
+    <section class="card import-card" aria-label="Import protein data">
+      <div class="plot-head"><div><div class="eyebrow">Data management</div><h2>Import protein data</h2></div><span class="dataset-tag" id="dataset-count">40 proteins</span></div>
+      <p>Upload a CSV with protein identifiers, families, mean abundance in both conditions and raw p-values.</p>
+      <form id="import-form" class="import-controls">
+        <label>CSV file<input id="csv-file" type="file" accept=".csv,text/csv,text/plain" required></label>
+        <label>Import mode<select id="import-mode"><option value="replace">Replace current dataset</option><option value="append">Add to current dataset</option></select></label>
+        <button type="submit" id="import-button">Import CSV</button>
+      </form>
+      <div class="import-links"><button type="button" id="template">Download example CSV ↓</button><button type="button" id="reset-data">Restore simulated dataset</button></div>
+      <p class="note">Required columns: <code>gene_id,famille,normal_ua,cryptobiosis_ua,p_value</code>. Comma or semicolon separators accepted. Raw p-values must be supplied (not inferred from two means). Log2 fold changes and BH-adjusted p-values are recalculated.</p>
+      <p class="import-message" id="import-message" role="status" aria-live="polite">No file imported. Changes are local to this page and reset on reload.</p>
+    </section>
+    <section class="card plot-card" aria-label="Differential protein abundance">
+      <div class="plot-head"><div><div class="eyebrow">Differential abundance</div><h2>Volcano plot</h2></div><span class="dataset-tag" id="dataset-tag">Simulated dataset</span></div>
+      <div class="controls">
+        <label>Protein family<select id="family"><option value="all">All families</option><option>CAHS</option><option>SAHS</option><option>LEAM</option><option>Dsup</option></select></label>
+        <label>Significance<select id="metric"><option value="p">Raw p-value</option><option value="q">Adjusted p-value (BH)</option></select></label>
+        <label>Significance cutoff<select id="alpha"><option value="0.05">0.05</option><option value="0.01">0.01</option><option value="0.001">0.001</option></select></label>
+        <label>|Log2 fold change| ≥ <output id="fc-value">0.50</output><input id="fc" type="range" min="0" max="1.5" step="0.05" value="0.5"></label>
+      </div>
+      <div class="direction"><span>← Higher in normal metabolism</span><span>Higher in cryptobiosis →</span></div>
+      <div id="plot" class="plot" aria-label="Volcano plot"></div>
+      <div class="legend" aria-label="Plot legend"><span><i class="dot normal-dot"></i>Higher in normal <b id="count-down">0</b></span><span><i class="dot neutral-dot"></i>Below thresholds <b id="count-neutral">0</b></span><span><i class="dot crypto-dot"></i>Higher in cryptobiosis <b id="count-up">0</b></span></div>
+      <p class="note">Hover or select a point to inspect a protein. Dashed lines indicate the selected thresholds.</p>
+    </section>
+    <section class="card detail-card" aria-live="polite">
+      <div class="plot-head"><div><div class="eyebrow">Selected protein</div><h2 id="selected-name">—</h2></div><span id="selected-status" class="dataset-tag"></span></div>
+      <div class="abundance-grid">
+        <div><div class="eyebrow">Normal metabolism</div><strong id="normal-value">—</strong><div class="track"><div id="normal-bar" class="normal-bar"></div></div></div>
+        <div><div class="eyebrow">Cryptobiosis</div><strong id="crypto-value">—</strong><div class="track"><div id="crypto-bar" class="crypto-bar"></div></div></div>
+      </div>
+      <div class="detail-stats"><span>Log2 fold change <b id="selected-fc">—</b></span><span>p-value <b id="selected-p">—</b></span><span>Adjusted p-value <b id="selected-q">—</b></span></div>
+    </section>
+    <section class="card table-card">
+      <div class="plot-head"><div><div class="eyebrow">Dataset</div><h2>Protein abundance</h2></div><button id="download" type="button">Download CSV ↓</button></div>
+      <div class="table-scroll"><table><thead><tr><th>Protein</th><th>Family</th><th>Normal (AU)</th><th>Cryptobiosis (AU)</th><th>Log2 FC</th><th>p-value</th><th>Adjusted p</th></tr></thead><tbody id="protein-rows"></tbody></table></div>
+    </section>
+    <section class="method"><h2>About the data</h2><p id="data-method">The 40 protein identifiers and both condition means come from the original simulated CSV files. Five synthetic replicates per condition and protein were generated around each original mean (sample CV drawn between 8% and 30%, seed 42). Two-sided Welch t-tests and Benjamini–Hochberg correction across all 40 proteins provide illustrative p-values. Log2 fold change = log2(cryptobiosis / normal). Abundance is in arbitrary units (AU).</p><p id="data-warning"><strong>Demonstration only.</strong> Neither protein identifiers, replicates nor significance values are experimental evidence of cryptobiosis-related changes.</p></section>
+  </main>
+  <script>
+const PROTEINS = [
+  {
+    "id": "CAHS_01",
+    "family": "CAHS",
+    "normal": 643.03,
+    "crypto": 1150.18,
+    "fc": 0.8389017047297074,
+    "p": 0.02199992348359662,
+    "q": 0.03519987757375459
+  },
+  {
+    "id": "CAHS_02",
+    "family": "CAHS",
+    "normal": 34.76,
+    "crypto": 49.68,
+    "fc": 0.5152370914060813,
+    "p": 0.07085454480383667,
+    "q": 0.09142521910172474
+  },
+  {
+    "id": "CAHS_03",
+    "family": "CAHS",
+    "normal": 282.28,
+    "crypto": 201.95,
+    "fc": -0.48312876906270025,
+    "p": 0.04804785997279893,
+    "q": 0.06406381329706524
+  },
+  {
+    "id": "CAHS_04",
+    "family": "CAHS",
+    "normal": 230.98,
+    "crypto": 314.79,
+    "fc": 0.44662177360500005,
+    "p": 0.04081242721855082,
+    "q": 0.0562930030600701
+  },
+  {
+    "id": "CAHS_05",
+    "family": "CAHS",
+    "normal": 739.11,
+    "crypto": 434.35,
+    "fc": -0.766931055728776,
+    "p": 0.01306491898421073,
+    "q": 0.022721598233409964
+  },
+  {
+    "id": "CAHS_06",
+    "family": "CAHS",
+    "normal": 679.93,
+    "crypto": 955.05,
+    "fc": 0.49019003894928803,
+    "p": 0.020622421062605326,
+    "q": 0.03437070177100888
+  },
+  {
+    "id": "CAHS_07",
+    "family": "CAHS",
+    "normal": 893.26,
+    "crypto": 461.16,
+    "fc": -0.9538127775636138,
+    "p": 0.007100914451196084,
+    "q": 0.01522319090846746
+  },
+  {
+    "id": "CAHS_08",
+    "family": "CAHS",
+    "normal": 96.07,
+    "crypto": 89.53,
+    "fc": -0.10171480134800183,
+    "p": 0.5999942782980641,
+    "q": 0.685707746626359
+  },
+  {
+    "id": "CAHS_09",
+    "family": "CAHS",
+    "normal": 427.7,
+    "crypto": 457.82,
+    "fc": 0.0981812816089359,
+    "p": 0.5889549381570586,
+    "q": 0.685707746626359
+  },
+  {
+    "id": "CAHS_10",
+    "family": "CAHS",
+    "normal": 39.5,
+    "crypto": 16.33,
+    "fc": -1.2743278623901328,
+    "p": 0.0015982454301209077,
+    "q": 0.005327484767069693
+  },
+  {
+    "id": "SAHS_01",
+    "family": "SAHS",
+    "normal": 226.45,
+    "crypto": 94.06,
+    "fc": -1.2675393020794923,
+    "p": 0.0007183337986857495,
+    "q": 0.004104764563918568
+  },
+  {
+    "id": "SAHS_02",
+    "family": "SAHS",
+    "normal": 510.3,
+    "crypto": 894.61,
+    "fc": 0.809913243235054,
+    "p": 0.006046958764379628,
+    "q": 0.01511739691094907
+  },
+  {
+    "id": "SAHS_03",
+    "family": "SAHS",
+    "normal": 36.27,
+    "crypto": 34.76,
+    "fc": -0.06134866315587981,
+    "p": 0.7069509572710116,
+    "q": 0.7642713051578505
+  },
+  {
+    "id": "SAHS_04",
+    "family": "SAHS",
+    "normal": 206.85,
+    "crypto": 223.67,
+    "fc": 0.11278680864229118,
+    "p": 0.4087743488331258,
+    "q": 0.4954840591916676
+  },
+  {
+    "id": "SAHS_05",
+    "family": "SAHS",
+    "normal": 653.39,
+    "crypto": 854.58,
+    "fc": 0.38727117878284445,
+    "p": 0.13128930063383618,
+    "q": 0.1641116257922952
+  },
+  {
+    "id": "SAHS_06",
+    "family": "SAHS",
+    "normal": 549.49,
+    "crypto": 1293.7,
+    "fc": 1.2353379738430128,
+    "p": 2.3532034496571623e-05,
+    "q": 0.00041963968141295354
+  },
+  {
+    "id": "SAHS_07",
+    "family": "SAHS",
+    "normal": 228.24,
+    "crypto": 497.21,
+    "fc": 1.12330366045895,
+    "p": 0.00017147582170741495,
+    "q": 0.0017147582170741495
+  },
+  {
+    "id": "SAHS_08",
+    "family": "SAHS",
+    "normal": 593.37,
+    "crypto": 258.54,
+    "fc": -1.1985444836326198,
+    "p": 0.0029899939017057797,
+    "q": 0.008542839719159371
+  },
+  {
+    "id": "SAHS_09",
+    "family": "SAHS",
+    "normal": 811.34,
+    "crypto": 360.39,
+    "fc": -1.1707476364767513,
+    "p": 0.01205371755081946,
+    "q": 0.021915850092399016
+  },
+  {
+    "id": "SAHS_10",
+    "family": "SAHS",
+    "normal": 16.43,
+    "crypto": 10.41,
+    "fc": -0.6583624116506572,
+    "p": 0.03183998774564889,
+    "q": 0.04717035221577613
+  },
+  {
+    "id": "LEAM_01",
+    "family": "LEAM",
+    "normal": 807.76,
+    "crypto": 1834.59,
+    "fc": 1.18345906986522,
+    "p": 0.005987037187305172,
+    "q": 0.01511739691094907
+  },
+  {
+    "id": "LEAM_02",
+    "family": "LEAM",
+    "normal": 701.16,
+    "crypto": 378.19,
+    "fc": -0.8906324786856125,
+    "p": 0.0011603183072066098,
+    "q": 0.004467033723273528
+  },
+  {
+    "id": "LEAM_03",
+    "family": "LEAM",
+    "normal": 346.85,
+    "crypto": 359.67,
+    "fc": 0.05236194501583602,
+    "p": 0.7516114384289496,
+    "q": 0.791169935188368
+  },
+  {
+    "id": "LEAM_04",
+    "family": "LEAM",
+    "normal": 163.92,
+    "crypto": 332.87,
+    "fc": 1.0219669635891715,
+    "p": 3.1472976105971516e-05,
+    "q": 0.00041963968141295354
+  },
+  {
+    "id": "LEAM_05",
+    "family": "LEAM",
+    "normal": 957.64,
+    "crypto": 1482.65,
+    "fc": 0.6306227508175701,
+    "p": 0.00981596882803692,
+    "q": 0.018697083481975085
+  },
+  {
+    "id": "LEAM_06",
+    "family": "LEAM",
+    "normal": 343.23,
+    "crypto": 175.16,
+    "fc": -0.9705023021291618,
+    "p": 0.001132925258416785,
+    "q": 0.004467033723273528
+  },
+  {
+    "id": "LEAM_07",
+    "family": "LEAM",
+    "normal": 101.82,
+    "crypto": 196.77,
+    "fc": 0.9504893101741276,
+    "p": 0.00042078667966978213,
+    "q": 0.0031244993207841447
+  },
+  {
+    "id": "LEAM_08",
+    "family": "LEAM",
+    "normal": 105.75,
+    "crypto": 70.77,
+    "fc": -0.5794478389340557,
+    "p": 0.00860667253031864,
+    "q": 0.01721334506063728
+  },
+  {
+    "id": "LEAM_09",
+    "family": "LEAM",
+    "normal": 849.02,
+    "crypto": 491.98,
+    "fc": -0.787198870894304,
+    "p": 0.007231015681522044,
+    "q": 0.01522319090846746
+  },
+  {
+    "id": "LEAM_10",
+    "family": "LEAM",
+    "normal": 607.69,
+    "crypto": 624.51,
+    "fc": 0.03938912181336396,
+    "p": 0.8182914250016969,
+    "q": 0.8250369150810732
+  },
+  {
+    "id": "Dsup_01",
+    "family": "Dsup",
+    "normal": 809.06,
+    "crypto": 434.4,
+    "fc": -0.8972225939414828,
+    "p": 0.0008282454195815714,
+    "q": 0.004141227097907857
+  },
+  {
+    "id": "Dsup_02",
+    "family": "Dsup",
+    "normal": 732.43,
+    "crypto": 708.42,
+    "fc": -0.048085941878669984,
+    "p": 0.8250369150810732,
+    "q": 0.8250369150810732
+  },
+  {
+    "id": "Dsup_03",
+    "family": "Dsup",
+    "normal": 540.87,
+    "crypto": 302.82,
+    "fc": -0.8368213864383296,
+    "p": 0.0012284342739002202,
+    "q": 0.004467033723273528
+  },
+  {
+    "id": "Dsup_04",
+    "family": "Dsup",
+    "normal": 973.38,
+    "crypto": 584.62,
+    "fc": -0.7355039469683134,
+    "p": 0.03854909124219266,
+    "q": 0.05507013034598952
+  },
+  {
+    "id": "Dsup_05",
+    "family": "Dsup",
+    "normal": 384.75,
+    "crypto": 655.73,
+    "fc": 0.7691805738920305,
+    "p": 0.024389200208052117,
+    "q": 0.03752184647392633
+  },
+  {
+    "id": "Dsup_06",
+    "family": "Dsup",
+    "normal": 556.52,
+    "crypto": 521.91,
+    "fc": -0.09263249068868501,
+    "p": 0.7002893687727345,
+    "q": 0.7642713051578505
+  },
+  {
+    "id": "Dsup_07",
+    "family": "Dsup",
+    "normal": 831.11,
+    "crypto": 1250.12,
+    "fc": 0.5889552470311495,
+    "p": 0.00046867489811762165,
+    "q": 0.0031244993207841447
+  },
+  {
+    "id": "Dsup_08",
+    "family": "Dsup",
+    "normal": 622.33,
+    "crypto": 1491.34,
+    "fc": 1.2608575054229834,
+    "p": 0.0025447184311127493,
+    "q": 0.007829902864962306
+  },
+  {
+    "id": "Dsup_09",
+    "family": "Dsup",
+    "normal": 863.09,
+    "crypto": 367.38,
+    "fc": -1.2322379175049305,
+    "p": 1.9321023702985545e-05,
+    "q": 0.00041963968141295354
+  },
+  {
+    "id": "Dsup_10",
+    "family": "Dsup",
+    "normal": 581.58,
+    "crypto": 1215.32,
+    "fc": 1.0632866705961643,
+    "p": 0.006873983021661488,
+    "q": 0.01522319090846746
+  }
+];
+
+</script>
+  <script>
+/* Interactive volcano plot; no third-party library or network required. */
+(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const colors = { down:'#547b9e', up:'#458a85', neutral:'#a6afb8' };
+  const labels = { down:'Higher in normal', up:'Higher in cryptobiosis', neutral:'Below thresholds' };
+  const num = n => n.toFixed(2);
+  const prob = n => n < .001 ? n.toExponential(2) : n.toFixed(4);
+  const signed = n => (n>0?'+':'')+n.toFixed(2);
+  let proteins = PROTEINS.map(d=>({...d, source:"demo"}));
+  let selected = proteins.reduce((a,b) => a.p<b.p?a:b);
+  const visible = () => proteins.filter(d => $('family').value==='all'||'family:'+d.family===$('family').value);
+  function status(d) {
+    const cutoff = +$('fc').value;
+    if(d[$('metric').value] > +$('alpha').value || Math.abs(d.fc)<cutoff || d.fc===0) return 'neutral';
+    return d.fc>0?'up':'down';
+  }
+  function el(name, attrs={}, text) {
+    const e=document.createElementNS(svgNS,name);
+    Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+    if(text!==undefined) e.textContent=text;
+    return e;
+  }
+  function showDetails(d) {
+    $('selected-name').textContent=d.id+' · '+d.family;
+    $('selected-status').textContent=labels[status(d)];
+    $('selected-status').style.color=colors[status(d)];
+    $('normal-value').textContent=num(d.normal)+' AU';
+    $('crypto-value').textContent=num(d.crypto)+' AU';
+    const max=Math.max(d.normal,d.crypto);
+    $('normal-bar').style.width=100*d.normal/max+'%';
+    $('crypto-bar').style.width=100*d.crypto/max+'%';
+    $('selected-fc').textContent=signed(d.fc);
+    $('selected-p').textContent=prob(d.p);
+    $('selected-q').textContent=prob(d.q);
+  }
+  function select(d) {
+    selected=d;
+    showDetails(d);
+    document.querySelectorAll('#plot circle').forEach(e=>e.classList.toggle('selected',e.dataset.id===d.id));
+    document.querySelectorAll('#protein-rows tr').forEach(e=>e.classList.toggle('active',e.dataset.id===d.id));
+  }
+  function draw() {
+    const data=visible(); if(!data.includes(selected)) selected=data[0];
+    const metric=$('metric').value, alpha=+$('alpha').value, fc=+$('fc').value;
+    $('fc-value').textContent=fc.toFixed(2);
+    const W=900,H=430,L=65,R=23,T=20,B=55, right=W-R, bottom=H-B;
+    const xmax=Math.max(1.6,fc+.15,Math.ceil(proteins.reduce((m,d)=>Math.max(m,Math.abs(d.fc)),0)*2)/2+.15);
+    const ymax=Math.ceil(proteins.reduce((m,d)=>Math.max(m,-Math.log10(d[metric])),-Math.log10(alpha))+.35);
+    const x=v=>L+(v+xmax)/(2*xmax)*(right-L);
+    const y=v=>bottom-v/ymax*(bottom-T);
+    const svg=el('svg',{viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':'Differential abundance volcano plot; select a protein point'});
+    const line=(x1,y1,x2,y2,stroke='#e6ebed',dash='')=>svg.append(el('line',{x1,y1,x2,y2,stroke,'stroke-width':1,'stroke-dasharray':dash}));
+    svg.append(el('rect',{x:L,y:T,width:right-L,height:bottom-T,fill:'#fafbfb',rx:5}));
+    for(let i=0, step=Math.max(1,Math.ceil(ymax/8));i<=ymax;i+=step) {line(L,y(i),right,y(i));svg.append(el('text',{x:L-10,y:y(i)+4,'text-anchor':'end'},i));}
+    for(let step=xmax<=3?.5:Math.ceil(xmax/5),i=Math.ceil(-xmax/step);i<=Math.floor(xmax/step);i++) { const v=i*step; line(x(v),T,x(v),bottom);svg.append(el('text',{x:x(v),y:bottom+20,'text-anchor':'middle'},v)); }
+    line(x(0),T,x(0),bottom,'#a8b2b9');
+    [-fc,fc].filter((v,i,a)=>a.indexOf(v)===i).forEach(v=>line(x(v),T,x(v),bottom,'#8e9da6','5 5'));
+    line(L,y(-Math.log10(alpha)),right,y(-Math.log10(alpha)),'#8e9da6','5 5');
+    line(L,bottom,right,bottom,'#a8b2b9');line(L,T,L,bottom,'#a8b2b9');
+    svg.append(el('text',{x:(L+right)/2,y:H-10,'text-anchor':'middle',class:'axis-label'},'Log₂ fold change (cryptobiosis / normal)'));
+    svg.append(el('text',{transform:`translate(17 ${(T+bottom)/2}) rotate(-90)`,'text-anchor':'middle',class:'axis-label'},metric==='p'?'−Log₁₀(p-value)':'−Log₁₀(adjusted p-value)'));
+    const counts={up:0,down:0,neutral:0};
+    data.forEach(d=>{
+      const s=status(d);counts[s]++;
+      const c=el('circle',{cx:x(d.fc),cy:y(-Math.log10(d[metric])),r:6,fill:colors[s],tabindex:0,role:'button','aria-label':`${d.id}, log2 fold change ${signed(d.fc)}, ${metric==='p'?'p':'adjusted p'} ${prob(d[metric])}`,class:d===selected?'selected':''});
+      c.dataset.id=d.id;c.append(el('title',{},`${d.id} | Normal: ${num(d.normal)} AU | Cryptobiosis: ${num(d.crypto)} AU | Log2 FC: ${signed(d.fc)} | p: ${prob(d.p)} | adjusted p: ${prob(d.q)}`));
+      c.addEventListener('mouseenter',()=>showDetails(d));c.addEventListener('mouseleave',()=>showDetails(selected));
+      c.addEventListener('focus',()=>showDetails(d));c.addEventListener('blur',()=>showDetails(selected));
+      c.addEventListener('click',()=>select(d));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(d);}});
+      svg.append(c);
+    });
+    $('plot').replaceChildren(svg);
+    Object.keys(counts).forEach(k=>$('count-'+k).textContent=counts[k]);
+    $('protein-rows').replaceChildren(...data.map(d=>{
+      const tr=document.createElement('tr');tr.dataset.id=d.id;
+      if(d===selected)tr.classList.add('active');
+      [d.id,d.family,num(d.normal),num(d.crypto),signed(d.fc),prob(d.p),prob(d.q)].forEach((value,i)=>{
+        const td=document.createElement('td');
+        if(i===0){const b=document.createElement('button');b.type='button';b.textContent=value;b.addEventListener('click',()=>select(d));td.append(b);}else td.textContent=value;
+        tr.append(td);
+      });return tr;
+    }));
+    showDetails(selected);
+  }
+  ['family','metric','alpha','fc'].forEach(id=>$(id).addEventListener('input',draw));
+  // Data import and export use the active dataset, never the original constant.
+  const csvEscape = value => {
+    const s = String(value);
+    return /[",;\r\n]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s;
+  };
+  function downloadCsv(name, rows) {
+    const csv=rows.map(row=>row.map(csvEscape).join(',')).join('\n');
+    const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  $('download').addEventListener('click',()=>downloadCsv('tardiprot_differential_abundance.csv',[
+    ['gene_id','famille','normal_ua','cryptobiosis_ua','log2_fold_change','p_value','adjusted_p_value','source'],
+    ...visible().map(d=>[d.id,d.family,d.normal,d.crypto,d.fc,d.p,d.q,d.source])
+  ]));
+  $('template').addEventListener('click',()=>downloadCsv('tardiprot_import_example.csv',[
+    ['gene_id','famille','normal_ua','cryptobiosis_ua','p_value','source'],
+    ['CAHS_11','CAHS',120,350,.002,'demo'],['SAHS_11','SAHS',400,110,.008,'demo'],['LEAM_11','LEAM',180,190,.65,'demo']
+  ]));
+  function message(text,kind='') {
+    $('import-message').textContent=text;
+    $('import-message').dataset.kind=kind;
+  }
+  // RFC-style quoted cells, escaped double quotes and CRLF; auto-detect comma/semicolon.
+  function parseCSV(text) {
+    text=text.replace(/^\uFEFF/,'');
+    const header=text.split(/\r?\n/,1)[0];
+    const sep=header.includes(';')&&!header.includes(',')?';':',';
+    const rows=[]; let row=[], cell='', quoted=false, closed=false;
+    const pushCell=()=>{row.push(cell.trim());cell='';closed=false;};
+    const pushRow=()=>{pushCell();if(row.some(v=>v!==''))rows.push(row);row=[];};
+    for(let i=0;i<text.length;i++) {
+      const ch=text[i];
+      if(quoted) {
+        if(ch==='"') { if(text[i+1]==='"'){cell+='"';i++;}else{quoted=false;closed=true;} }
+        else cell+=ch;
+      } else if(ch===sep)pushCell();
+      else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&text[i+1]==='\n')i++;pushRow();}
+      else if(ch==='"'&&!cell.trim()&&!closed){cell='';quoted=true;}
+      else if(closed&&/\s/.test(ch))continue;
+      else if(ch==='"'||closed)throw new Error('Invalid CSV quoting.');
+      else cell+=ch;
+    }
+    if(quoted)throw new Error('Unclosed quoted CSV field.');
+    pushRow();
+    if(rows.length<2)throw new Error('The CSV must contain a header and at least one protein.');
+    if(rows.length>5001)throw new Error('Maximum 5,000 proteins per file.');
+    return rows;
+  }
+  function readProteins(text) {
+    const [header,...rows]=parseCSV(text);
+    const names=header.map(s=>s.toLowerCase());
+    const column=(...aliases)=>names.findIndex(s=>aliases.includes(s));
+    const columns={id:column('gene_id','id'),family:column('famille','family'),normal:column('normal_ua','normal'),crypto:column('cryptobiosis_ua','crypto'),p:column('p_value','p'),source:column('source')};
+    if(Object.entries(columns).some(([k,v])=>k!=='source'&&v<0))throw new Error('Missing columns. Required: gene_id, famille, normal_ua, cryptobiosis_ua, p_value (raw).');
+    if(new Set(names).size!==names.length)throw new Error('Duplicate CSV column names.');
+    const seen=new Set();
+    return rows.map((row,i)=>{
+      const fail=reason=>{throw new Error(`Data row ${i+1}: ${reason}`);};
+      if(row.length!==header.length)fail('wrong number of columns.');
+      const id=row[columns.id],family=row[columns.family];
+      // Reject spreadsheet formula prefixes in labels (including on later CSV export).
+      if(!id||!family||/^[=+@-]/.test(id)||/^[=+@-]/.test(family)||/[\r\n\t]/.test(id+family))fail('invalid protein ID or family.');
+      if(seen.has(id))fail('duplicate protein ID: '+id);seen.add(id);
+      const number=k=>{const v=row[columns[k]].replace(',','.'); if(!v||!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(v)||!Number.isFinite(Number(v)))fail('invalid number for '+k);return Number(v);};
+      const normal=number('normal'),crypto=number('crypto'),p=number('p');
+      if(normal<=0||crypto<=0)fail('both abundances must be positive.');
+      if(p<=0||p>1)fail('raw p-value must be greater than 0 and at most 1.');
+      const source=columns.source>=0&&row[columns.source].toLowerCase()==='demo'?'demo':'import';
+      return {id,family,normal,crypto,fc:Math.log2(crypto)-Math.log2(normal),p,source};
+    });
+  }
+  // BH over the complete active set, not just the visible family.
+  function adjustBH(data) {
+    const sorted=[...data].sort((a,b)=>a.p-b.p); let prev=1;
+    for(let i=sorted.length-1;i>=0;i--) {prev=Math.min(prev,sorted[i].p*sorted.length/(i+1));sorted[i].q=prev;}
+  }
+  const originalMethod=$('data-method').textContent,originalWarning=$('data-warning').textContent;
+  function updateDataset(data) {
+    proteins=data;adjustBH(proteins);
+    const all=document.createElement('option');all.value='all';all.textContent='All families';
+    const opts=[...new Set(proteins.map(d=>d.family))].map(f=>{const o=document.createElement('option');o.value='family:'+f;o.textContent=f;return o;});
+    $('family').replaceChildren(all,...opts);
+    const demo=proteins.filter(d=>d.source==='demo').length;
+    $('dataset-count').textContent=proteins.length+' proteins';
+    $('dataset-tag').textContent=demo===proteins.length?'Simulated dataset':demo?'Mixed dataset · includes simulation':'Imported dataset';
+    $('data-method').textContent=demo===proteins.length&&proteins.length===PROTEINS.length&&proteins.every(d=>PROTEINS.some(o=>o.id===d.id&&o.p===d.p&&o.normal===d.normal&&o.crypto===d.crypto))?originalMethod:'Log2 fold change is calculated from the two abundance means. Raw p-values are supplied by the input data; BH correction is recalculated over all '+proteins.length+' active proteins. No new statistical tests are performed on import.';
+    $('data-warning').textContent=demo===proteins.length?originalWarning:demo?'Mixed dataset: includes simulated values. Do not interpret combined results as experimental evidence. Replace the dataset for real analyses.':'Imported results: statistical validity depends on the original experiment and tests. Abundances must be comparable and p-values must be raw, from the same testing family.';
+    const maxFC=proteins.reduce((m,d)=>Math.max(m,Math.abs(d.fc)),0);
+    $('fc').max=Math.max(1.5,Math.ceil(maxFC*2)/2);
+    selected=proteins.reduce((a,b)=>a.p<b.p?a:b);draw();
+  }
+  $('import-form').addEventListener('submit',async e=>{
+    e.preventDefault();const file=$('csv-file').files[0];if(!file)return;
+    const mode=$('import-mode').value; $('import-button').disabled=true;$('reset-data').disabled=true;
+    try {
+      if(file.size>5_000_000)throw new Error('File exceeds the 5 MB limit.');
+      const incoming=readProteins(await file.text());
+      if(mode==='append') {
+        const existing=new Set(proteins.map(d=>d.id));
+        const duplicate=incoming.find(d=>existing.has(d.id));
+        if(duplicate)throw new Error('Protein ID already exists: '+duplicate.id+'. Use replace mode or choose unique IDs.');
+        if(proteins.length+incoming.length>5000)throw new Error('Maximum 5,000 active proteins.');
+      }
+      updateDataset(mode==='append'?[...proteins,...incoming]:incoming);
+      message(`${incoming.length} proteins ${mode==='append'?'added':'imported'}; ${proteins.length} active. BH correction updated. Data stays in this browser session.`,'success');
+      $('csv-file').value='';
+    } catch(err){message('Import failed: '+err.message+' Existing data unchanged.','error');}
+    finally{$('import-button').disabled=false;$('reset-data').disabled=false;}
+  });
+  $('reset-data').addEventListener('click',()=>{updateDataset(PROTEINS.map(d=>({...d,source:'demo'})));message('Original simulated dataset restored.','success');});
+  updateDataset(proteins);
+})();
+
+</script>
+</body>
+</html>

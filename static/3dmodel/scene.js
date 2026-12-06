@@ -15,7 +15,7 @@ const MODEL_HEIGHT = 3.2; // taille du modèle en unités de scène
 
 /** Direction de caméra de chaque bouton de vue (¾, face, côté, dos). */
 const VIEW_DIRECTIONS = {
-  'three-quarter': new THREE.Vector3(0.22, 0.18, 1).normalize(),
+  'three-quarter': new THREE.Vector3(-0.65, 0.25, 1).normalize(),
   front: new THREE.Vector3(-1, 0.05, 0).normalize(),
   back: new THREE.Vector3(1, 0.05, 0).normalize(),
   side: new THREE.Vector3(0, 0.05, 1).normalize(),

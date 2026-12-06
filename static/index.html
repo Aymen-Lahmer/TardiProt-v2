@@ -63,12 +63,12 @@
 
     <nav class="top-actions" aria-label="Panels">
       <button id="search-toggle" type="button">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <span>Find a protein</span>
         <kbd>/</kbd>
       </button>
       <button id="family-toggle" type="button">
         <span>Tardigrade family</span>
+        <kbd>*</kbd>
       </button>
       <button id="about-toggle" type="button" class="icon" aria-label="About this atlas">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
@@ -86,7 +86,7 @@
     -->
     <section id="search-panel" class="panel search-panel" hidden aria-label="Protein search">
       <div class="panel-head">
-        <h2>Find a protein</h2>
+        <h2>Find</h2>
         <button id="search-close" type="button" class="icon" aria-label="Close search">×</button>
       </div>
 
@@ -143,25 +143,6 @@
         </button>
       </div>
 
-      <div class="zoom-control">
-        <div class="zoom-head">
-          <label for="temperature">Temperature</label>
-          <output id="temperature-value" for="temperature">0°C</output>
-        </div>
-        <input id="temperature" type="range" min="0" max="100" step="1" value="0" />
-        <div class="zoom-ends"><span>0</span><span>100</span></div>
-      </div>
-
-      <div class="zoom-control">
-        <div class="zoom-head">
-          <label for="hydration">Hydratation</label>
-          <output id="hydration-value" for="hydration">0%</output>
-        </div>
-        <input id="hydration" type="range" min="0" max="100" step="1" value="0" />
-        <div class="zoom-ends"><span>0</span><span>100</span></div>
-      </div>
-
-      <button type="button" id="reset-dock" class="dock-reset"><span aria-hidden="true">↺</span> Reset</button>
     </div>
 
 
@@ -186,7 +167,7 @@
       <p class="eyebrow">Source &amp; scope</p>
       <h2>A microscopic survivor.</h2>
       <p>Explore a 3D tardigrade model split into its naturally separate specific proteins.</p>
-      <p><strong>Water Bear · Tardigrada</strong><br />Tardigrades are eight-legged segmented micro-animals that survive extremes through cryptobiosis.</p>
+      <p><strong>Water Bear</strong><br />Tardigrades are eight-legged segmented micro-animals that survive extremes through cryptobiosis.</p>
       <h3>Source</h3>
       <p>“Water Bear” by oneillbeck on Sketchfab, licensed under CC Attribution 4.0 International.</p>
       <a class="source-link" href="https://sketchfab.com/3d-models/water-bear-6e0ecc9d43ad4cf9a17efab2900f72ee" target="_blank" rel="noreferrer">Original 3D model ↗</a>

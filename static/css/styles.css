@@ -194,7 +194,7 @@ kbd {
 
 /* --- carrousel des familles (cover flow) -------------------------------- */
 .family-carousel {
-  --cover-w: clamp(160px, 18vw, 250px);
+  --cover-w: min(330px, 30vw, max(160px, calc(75dvh - 210px)));
   --cover-h: calc(var(--cover-w) * 1.33);
   --step: calc(var(--cover-w) * 0.68);
   --step2: calc(var(--cover-w) * 1.2);
@@ -203,7 +203,7 @@ kbd {
   bottom: 172px;
   left: 50%;
   z-index: 22;
-  width: min(1040px, calc(100vw - 40px));
+  width: min(1300px, calc(100vw - 40px));
   height: var(--cover-h);
   transform: translateX(-50%);
   perspective: 1100px;
@@ -384,31 +384,14 @@ kbd {
   left: 50%;
   z-index: 20;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  align-items: end;
-  gap: 4px 16px;
-  width: min(660px, calc(100% - 24px));
+  grid-template-columns: minmax(0, 180px);
+  justify-content: center;
+  align-items: center;
+  width: min(212px, calc(100% - 24px));
   padding: 8px 16px 10px;
   transform: translateX(-50%);
 }
 .zoom-control { min-width: 0; }
-.zoom-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 1px;
-  font-size: 11px;
-  font-weight: 500;
-  color: #3c4956;
-}
-.zoom-head output {
-  padding: 1px 6px;
-  border: 1px solid #18253608;
-  border-radius: 5px;
-  background: #edf1f3;
-  font-size: 11px;
-  font-variant-numeric: tabular-nums;
-}
 .model-toggle {
   display: flex;
   width: min(100%, 180px);
@@ -434,13 +417,6 @@ kbd {
   color: #fff;
 }
 .model-toggle:hover { opacity: 0.85; }
-@media (min-width: 768px) {
-  .dock .model-toggle { transform: translateY(-5px); }
-}
-input[type='range'] { width: 100%; height: 16px; margin: 0; accent-color: var(--accent); }
-.zoom-ends { display: flex; justify-content: space-between; font-size: 9px; color: #8a949e; }
-.dock-reset { display: flex; align-items: center; gap: 5px; padding-bottom: 12px; font-size: 10px; color: #6c7a88; white-space: nowrap; }
-.dock-reset:hover { color: #263b48; }
 
 /* --- légendes ----------------------------------------------------------- */
 .caption {
@@ -567,31 +543,27 @@ input[type='range'] { width: 100%; height: 16px; margin: 0; accent-color: var(--
     right: 12px;
     bottom: calc(20px + env(safe-area-inset-bottom));
     left: 12px;
-    grid-template-columns: 1fr;
-    gap: 2px;
+    grid-template-columns: minmax(0, 180px);
+    justify-content: center;
     width: auto;
     padding: 8px 14px;
     transform: none;
   }
-  .dock-reset { padding-bottom: 0; }
   .caption, .footer { display: none; }
 
   .search-panel { top: 84px; right: 12px; left: 12px; width: auto; }
   .results { max-height: min(320px, 40dvh); }
 
   .family-carousel {
-    --cover-w: 150px;
-    --step: 62px;
-    --step2: 118px;
-    --step3: 158px;
+    --cover-w: min(220px, 55vw, max(120px, calc(75dvh - 255px)));
     bottom: calc(236px + env(safe-area-inset-bottom));
     width: calc(100vw - 24px);
   }
   .family-cover { border-radius: 12px; }
   .family-cover-inner { gap: 6px; padding: 13px; }
-  .family-cover-name { font-size: 15px; }
-  .family-cover-summary { font-size: 11px; }
-  .family-cover-species { font-size: 10px; }
+  .family-cover-name { font-size: 16px; }
+  .family-cover-summary { font-size: 12px; }
+  .family-cover-species { font-size: 11px; }
 
   .family-expanded { padding: 14px; }
   .family-expanded-card { padding: 22px; }

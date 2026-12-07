@@ -65,9 +65,6 @@ Aucune migration ni base SQLite n'est nécessaire pour les protéines. Aucun
   un identifiant UniProt ou PDB, les familles ont des lignes répétables pour
   caractéristiques et applications. Écriture réservée à la machine locale.
 
-Le détail des appels de ces deux pages et de l'accueil est dans
-[`IMPLEMENTATION.md`](IMPLEMENTATION.md).
-
 ## Comment les fichiers s'enchaînent
 
 ```

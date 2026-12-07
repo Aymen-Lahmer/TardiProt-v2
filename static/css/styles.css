@@ -151,6 +151,22 @@ kbd {
 }
 .icon:hover { background: #18253608; }
 
+/* Onglets Proteins / Families du panneau. */
+.list-tabs { display: flex; gap: 4px; padding: 3px; border-radius: 9px; background: #eef2f3; }
+.list-tabs button {
+  flex: 1;
+  height: 30px;
+  border: 0;
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6a7581;
+  background: transparent;
+  cursor: pointer;
+}
+.list-tabs button.active { color: #182536; background: #fff; box-shadow: 0 1px 3px #1825361f; }
+
 .search-panel input[type='search'] {
   width: 100%;
   height: 44px;
@@ -301,6 +317,23 @@ kbd {
 }
 .family-cover-summary { font-size: clamp(11px, 0.95vw, 13px); line-height: 1.5; color: #4d5b68; }
 .family-cover-species { margin-top: auto; font-size: 11px; color: #8a949e; }
+
+/* Pastille Public / Privé : pochettes du carrousel et fiche dépliée. */
+.visibility-tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px solid #cfd8dd;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+  color: #4d5b68;
+  background: #eef2f3;
+}
+.visibility-tag[data-scope='private'] { border-color: #e2c58c; color: #7a5716; background: #fdf3dc; }
+.family-cover > .visibility-tag { position: absolute; top: 10px; right: 10px; z-index: 2; }
 .family-carousel > .note {
   position: absolute;
   top: calc(100% + 6px);
@@ -517,6 +550,9 @@ kbd {
   .top-actions { top: max(18px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); gap: 5px; }
   .top-actions button { width: 44px; height: 44px; justify-content: center; padding: 0; }
   .top-actions button span, .top-actions kbd { display: none; }
+  /* Public / Private gardent leur libellé : sans texte, le bouton serait vide. */
+  .top-actions button.scope { width: auto; padding: 0 10px; }
+  .top-actions button.scope span { display: inline; }
 
   .side-rail {
     left: max(8px, env(safe-area-inset-left));

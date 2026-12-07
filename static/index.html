@@ -61,13 +61,13 @@
       <p class="meta"><span id="piece-count">Protein sites of Water bear</span></p>
     </header>
 
-    <nav class="top-actions" aria-label="Panels">
-      <button id="search-toggle" type="button">
-        <span>Find a protein</span>
+    <nav class="top-actions" aria-label="Protein lists">
+      <button id="public-toggle" type="button" class="scope">
+        <span>Public</span>
         <kbd>/</kbd>
       </button>
-      <button id="family-toggle" type="button">
-        <span>Tardigrade family</span>
+      <button id="private-toggle" type="button" class="scope">
+        <span>Private</span>
         <kbd>*</kbd>
       </button>
       <button id="about-toggle" type="button" class="icon" aria-label="About this atlas">
@@ -77,23 +77,33 @@
 
     
     <!--
-      Recherche de protéines. index.html ne lit pas proteins_data.json directement :
-      1. main.js écoute la saisie dans #protein-search ;
-      2. il appelle GET /api/proteins/?q=… (route `proteins` dans tardigradesite/views.py) ;
-      3. views.py lit static/data/proteins_data.json (read_proteins), filtre sur name,
-         uniprot_id et description, trie par nom et renvoie au plus MAX_RESULTS entrées ;
+      Catalogue. Les boutons Public / Private choisissent la liste, les onglets
+      Proteins / Families choisissent le type d'entrée ; index.html ne lit jamais
+      les JSON directement :
+      1. main.js appelle GET /api/proteins/?scope=public|private&q=… ou
+         GET /api/family/?scope=public|private ;
+      2. views.py lit data/proteins_data.json / data/proteins_private.json ou
+         data/family_protein.json / data/family_private.json ; la recherche protéine
+         filtre sur name, uniprot_id et description et renvoie au plus MAX_RESULTS
+         entrées, la recherche famille filtre côté navigateur ;
+      3. les listes privées ne sont servies qu'en local (403 sinon) ;
       4. main.js affiche les résultats dans #protein-results ; un clic ouvre la fiche #details.
     -->
-    <section id="search-panel" class="panel search-panel" hidden aria-label="Protein search">
+    <section id="search-panel" class="panel search-panel" hidden aria-label="Catalogue">
       <div class="panel-head">
-        <h2>Find</h2>
-        <button id="search-close" type="button" class="icon" aria-label="Close search">×</button>
+        <h2 id="search-title">Public proteins</h2>
+        <button id="search-close" type="button" class="icon" aria-label="Close list">×</button>
       </div>
 
       <div id="proteins-pane">
-        <input id="protein-search" type="search" placeholder="Dsup, CAHS, trehalose…" aria-label="Search the protein database" />
+        <!-- Le bouton Public/Privé choisit la liste, ces onglets choisissent le catalogue. -->
+        <div class="list-tabs" role="group" aria-label="Catalogue">
+          <button id="tab-proteins" type="button" aria-pressed="true" class="active">Proteins</button>
+          <button id="tab-families" type="button" aria-pressed="false">Families</button>
+        </div>
+        <input id="protein-search" type="search" placeholder="Dsup, CAHS, trehalose…" aria-label="Search the selected list" />
         <div id="protein-results" class="results"></div>
-        <p id="proteins-note" class="note">Type a protein name.</p>
+        <p id="proteins-note" class="note">Type a name.</p>
       </div>
     </section>
 
@@ -111,7 +121,7 @@
     <div id="family-expanded" class="family-expanded" hidden>
       <article class="family-expanded-card" role="dialog" aria-modal="true" aria-labelledby="family-expanded-title">
         <button type="button" id="family-expanded-close" class="family-expanded-close">Close</button>
-        <p class="eyebrow">Protein family</p>
+        <p class="eyebrow">Protein family <span id="family-expanded-visibility" class="visibility-tag" hidden></span></p>
         <h2 id="family-expanded-title"></h2>
         <p id="family-expanded-description" class="family-expanded-description"></p>
         <dl id="family-expanded-meta" class="meta-grid"></dl>
@@ -170,8 +180,10 @@
       <p><strong>Water Bear</strong><br />Tardigrades are eight-legged segmented micro-animals that survive extremes through cryptobiosis.</p>
       <h3>Source</h3>
       <p>“Water Bear” by oneillbeck on Sketchfab, licensed under CC Attribution 4.0 International.</p>
-      <a class="source-link" href="https://sketchfab.com/3d-models/water-bear-6e0ecc9d43ad4cf9a17efab2900f72ee" target="_blank" rel="noreferrer">Original 3D model ↗</a>
-      <a class="source-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">License terms ↗</a>
+      <a class="source-link" href="https://sketchfab.com/3d-models/water-bear-6e0ecc9d43ad4cf9a17efab2900f72ee" target="_blank" rel="noreferrer">Original 3D model</a>
+      <a class="source-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">License terms</a>
+      <p>Inspiration for the css style and architecture.</p>
+      <a class="source-link" href="https://human-atlas.co" target="_blank" rel="noreferrer">Human Atlas</a>
       <button type="button" id="about-close" class="sheet-close">Close</button>
     </aside>
 

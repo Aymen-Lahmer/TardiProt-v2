@@ -14,8 +14,9 @@ import requests
 from django.http import Http404, HttpResponse, JsonResponse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_http_methods
+from django.views.static import serve
 
-from .settings import STATIC_DIR
+from .settings import DATA_DIR, STATIC_DIR
 
 # Nombre maximum de protéines renvoyées, pour garder la réponse légère.
 MAX_RESULTS = 50
@@ -32,10 +33,18 @@ DEFAULT_SEARCH_FIELDS = ('name', 'uniprot_id', 'description')
 # Cases à cocher de /explore_proteins/ -> valeurs stockées dans le JSON.
 DISORDER_VALUES = {'high': 'eleve', 'medium': 'moyen', 'low': 'faible'}
 
-PROTEINS_FILE = STATIC_DIR / 'data' / 'proteins_data.json'
-FAMILY_FILE = STATIC_DIR / 'data' / 'family_protein.json'
-PROTEINS_LOCK = Lock()
-FAMILY_LOCK = Lock()
+# Deux listes séparées : la publique est servie par défaut, la privée uniquement
+# sur demande depuis la machine locale (`?scope=private`).
+PROTEIN_FILES = {
+    'public': DATA_DIR / 'proteins_data.json',
+    'private': DATA_DIR / 'proteins_private.json',
+}
+FAMILY_FILES = {
+    'public': DATA_DIR / 'family_protein.json',
+    'private': DATA_DIR / 'family_private.json',
+}
+PROTEIN_LOCKS = {scope: Lock() for scope in PROTEIN_FILES}
+FAMILY_LOCKS = {scope: Lock() for scope in FAMILY_FILES}
 
 # Pages secondaires ouvertes par le menu de gauche, servies telles quelles.
 # Chacune a son propre HTML et son propre JS dans static/ :
@@ -67,12 +76,32 @@ PROTEIN_FIELDS = (
 # ---------------------------------------------------------------------------
 
 def serve_html(path):
-    return HttpResponse(path.read_text(encoding='utf-8'), content_type='text/html; charset=utf-8')
+    response = HttpResponse(path.read_text(encoding='utf-8'), content_type='text/html; charset=utf-8')
+    response['Cache-Control'] = 'no-cache, must-revalidate'
+    return response
+
+
+def serve_static(request, path, document_root=None):
+    """Sert static/ en développement sans laisser HTML/JS/CSS en cache.
+
+    Le navigateur revalide chaque fichier : une modification est reprise au
+    simple rechargement, sans mélange entre un HTML neuf et un JS périmé.
+    """
+    response = serve(request, path, document_root=document_root)
+    response['Cache-Control'] = 'no-cache, must-revalidate'
+    return response
 
 
 def read_json(path):
     with path.open(encoding='utf-8') as file:
         return json.load(file)
+
+
+def read_records(path):
+    """Comme read_json, mais une liste encore absente vaut liste vide."""
+    if not path.exists():
+        return []
+    return read_json(path)
 
 
 def write_json(path, data):
@@ -147,6 +176,19 @@ def parse_number(value, field):
     if not math.isfinite(number):
         raise ValueError(f'{field} must be a valid number')
     return number
+
+
+def read_scope(value, files, default='public'):
+    """Valide un scope (public / privé) et renvoie sa clé."""
+    scope = (value or default).strip().lower()
+    if scope not in files:
+        raise ValueError('visibility must be "public" or "private"')
+    return scope
+
+
+def private_forbidden(request):
+    """Réponse 403 si la liste privée est demandée depuis une autre machine."""
+    return JsonResponse({'error': 'Private data is only available from this machine'}, status=403)
 
 
 def normalize(value):
@@ -276,10 +318,11 @@ def import_protein_data(request):
 # Protéines
 # ---------------------------------------------------------------------------
 
-def api_record(protein):
+def api_record(protein, visibility='public'):
     # Le fichier utilise le nom comme identifiant unique ; ne pas modifier son schéma.
     return {**protein, 'id': protein['name'], 'pdb_code': protein.get('pdb_id', ''),
-            'length': protein.get('length_aa'), 'disorder': protein.get('disorder_level', '')}
+            'length': protein.get('length_aa'), 'disorder': protein.get('disorder_level', ''),
+            'visibility': visibility}
 
 
 def structure_key(protein):
@@ -314,7 +357,14 @@ def search_proteins(request):
     except ValueError as error:
         return JsonResponse({'error': str(error)}, status=400)
 
-    results = read_json(PROTEINS_FILE)
+    try:
+        scope = read_scope(request.GET.get('scope'), PROTEIN_FILES)
+    except ValueError as error:
+        return JsonResponse({'error': str(error)}, status=400)
+    if scope == 'private' and not is_local_request(request):
+        return private_forbidden(request)
+
+    results = read_records(PROTEIN_FILES[scope])
     if protein_id:
         results = [p for p in results if p['name'] == protein_id]
     if query:
@@ -329,8 +379,8 @@ def search_proteins(request):
         results = [p for p in results if normalize(p.get('disorder_level')) in disorders]
     if length_min is not None or length_max is not None:
         results = [p for p in results if length_in_range(p, length_min, length_max)]
-    results = [api_record(p) for p in sorted(results, key=lambda p: p['name'].casefold())[:MAX_RESULTS]]
-    return JsonResponse({'query': query, 'count': len(results), 'results': results})
+    results = [api_record(p, scope) for p in sorted(results, key=lambda p: p['name'].casefold())[:MAX_RESULTS]]
+    return JsonResponse({'query': query, 'scope': scope, 'count': len(results), 'results': results})
 
 
 def protein_payload(data):
@@ -358,17 +408,22 @@ def protein_payload(data):
 @local_only
 def add_protein(request):
     try:
-        protein = protein_payload(json_body(request))
+        data = json_body(request)
+        scope = read_scope(data.get('visibility'), PROTEIN_FILES)
+        protein = protein_payload(data)
     except (ValueError, TypeError) as error:
         return JsonResponse({'error': str(error)}, status=400)
 
-    with PROTEINS_LOCK:
-        records = read_json(PROTEINS_FILE)
-        if any(p['name'].casefold() == protein['name'].casefold() for p in records):
-            return JsonResponse({'error': 'A protein with this name already exists'}, status=409)
+    with PROTEIN_LOCKS[scope]:
+        # Le nom reste unique, toutes listes confondues.
+        name = protein['name'].casefold()
+        for path in PROTEIN_FILES.values():
+            if any(p['name'].casefold() == name for p in read_records(path)):
+                return JsonResponse({'error': 'A protein with this name already exists'}, status=409)
+        records = read_records(PROTEIN_FILES[scope])
         records.append(protein)
-        write_json(PROTEINS_FILE, records)
-    return JsonResponse(api_record(protein), status=201)
+        write_json(PROTEIN_FILES[scope], records)
+    return JsonResponse(api_record(protein, scope), status=201)
 
 
 @require_http_methods(['GET', 'POST'])
@@ -382,15 +437,25 @@ def proteins(request):
 @require_http_methods(['DELETE'])
 @local_only
 def delete_protein(request):
-    """Supprime une protéine identifiée par son nom."""
+    """Supprime une protéine identifiée par son nom, dans la liste indiquée
+    (ou dans les deux si `visibility` est absent)."""
     name = request.GET.get('name', '')
-    with PROTEINS_LOCK:
-        records = read_json(PROTEINS_FILE)
-        remaining = [p for p in records if p['name'] != name]
-        if len(remaining) == len(records):
-            return JsonResponse({'error': 'Protein not found'}, status=404)
-        write_json(PROTEINS_FILE, remaining)
-    return JsonResponse({'deleted': name})
+    visibility = (request.GET.get('visibility') or '').strip()
+    if visibility:
+        try:
+            scope = read_scope(visibility, PROTEIN_FILES)
+        except ValueError as error:
+            return JsonResponse({'error': str(error)}, status=400)
+    targets = [scope] if visibility else list(PROTEIN_FILES)
+    for target in targets:
+        with PROTEIN_LOCKS[target]:
+            records = read_records(PROTEIN_FILES[target])
+            remaining = [p for p in records if p['name'] != name]
+            if len(remaining) == len(records):
+                continue
+            write_json(PROTEIN_FILES[target], remaining)
+        return JsonResponse({'deleted': name, 'visibility': target})
+    return JsonResponse({'error': 'Protein not found'}, status=404)
 
 
 # ---------------------------------------------------------------------------
@@ -446,39 +511,61 @@ def family_payload(data):
 @local_only
 def add_family(request):
     try:
-        entry = family_payload(json_body(request))
+        data = json_body(request)
+        scope = read_scope(data.get('visibility'), FAMILY_FILES)
+        entry = family_payload(data)
     except (ValueError, TypeError) as error:
         return JsonResponse({'error': str(error)}, status=400)
 
-    with FAMILY_LOCK:
-        records = read_json(FAMILY_FILE)
-        if any(family_acronym(record) == entry['acronym'].casefold() for record in records):
-            return JsonResponse({'error': 'A family with this acronym already exists'}, status=409)
+    with FAMILY_LOCKS[scope]:
+        # L'acronyme reste unique, toutes listes confondues.
+        acronym = entry['acronym'].casefold()
+        for path in FAMILY_FILES.values():
+            if any(family_acronym(record) == acronym for record in read_records(path)):
+                return JsonResponse({'error': 'A family with this acronym already exists'}, status=409)
+        records = read_records(FAMILY_FILES[scope])
         records.append(entry)
-        write_json(FAMILY_FILE, records)
-    return JsonResponse(entry, status=201)
+        write_json(FAMILY_FILES[scope], records)
+    return JsonResponse({**entry, 'visibility': scope}, status=201)
 
 
 @require_http_methods(['GET', 'POST'])
 def family(request):
     """Renvoie les familles de protéines (family_protein.json) ou en ajoute une."""
     if request.method == 'GET':
-        return JsonResponse({'family': read_json(FAMILY_FILE)})
+        try:
+            scope = read_scope(request.GET.get('scope'), FAMILY_FILES)
+        except ValueError as error:
+            return JsonResponse({'error': str(error)}, status=400)
+        if scope == 'private' and not is_local_request(request):
+            return private_forbidden(request)
+        return JsonResponse({'family': read_records(FAMILY_FILES[scope]), 'scope': scope})
     return add_family(request)
 
 
 @require_http_methods(['DELETE'])
 @local_only
 def delete_family(request):
-    """Supprime une famille identifiée par son acronyme."""
+    """Supprime une famille identifiée par son acronyme, dans la liste indiquée
+    (ou dans les deux si `visibility` est absent)."""
     acronym = request.GET.get('acronym', '')
-    with FAMILY_LOCK:
-        records = read_json(FAMILY_FILE)
-        remaining = [r for r in records if family_acronym(r) != acronym.casefold()]
-        if len(remaining) == len(records):
-            return JsonResponse({'error': 'Family not found'}, status=404)
-        write_json(FAMILY_FILE, remaining)
-    return JsonResponse({'deleted': acronym})
+    visibility = (request.GET.get('visibility') or '').strip()
+    if visibility:
+        try:
+            scope = read_scope(visibility, FAMILY_FILES)
+        except ValueError as error:
+            return JsonResponse({'error': str(error)}, status=400)
+    targets = [scope] if visibility else list(FAMILY_FILES)
+
+    for target in targets:
+        with FAMILY_LOCKS[target]:
+            records = read_records(FAMILY_FILES[target])
+            remaining = [r for r in records if family_acronym(r) != acronym.casefold()]
+            if len(remaining) == len(records):
+                continue
+            write_json(FAMILY_FILES[target], remaining)
+        return JsonResponse({'deleted': acronym, 'visibility': target})
+    return JsonResponse({'error': 'Family not found'}, status=404)
 
 
 # ---------------------------------------------------------------------------

@@ -7,8 +7,14 @@
 
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { createTardigradeScene } from '../3dmodel/scene.js';
-import { closeDetails, scheduleProteinSearch } from './home-proteins.js';
-import { closeFamilyCover, openFamilyCover, renderFamilyDeck, showFamilies } from './home-families.js';
+import { cancelProteinSearch, closeDetails, showProteinList } from './home-proteins.js';
+import {
+  cancelFamilyList,
+  closeFamilyCover,
+  openFamilyCover,
+  renderFamilyDeck,
+  showFamilyList,
+} from './home-families.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -37,22 +43,67 @@ export function closePanels(except) {
 function openPanel(id) {
   closePanels(id);
   $(id).hidden = false;
-
-  if (id === 'search-panel') {
-    const input = $('protein-search');
-    input.focus();
-    input.select();
-    scheduleProteinSearch(input.value);
-  }
 }
 
 function closePanel(id) {
   $(id).hidden = true;
 }
 
-// --- Recherche -------------------------------------------------------------
+// --- Catalogue : listes public / privé, protéines / familles ---------------
 
-const openSearch = () => openPanel('search-panel');
+let listScope = 'public';
+let listKind = 'proteins';
+let listTimer = 0;
+
+function setListKind(kind) {
+  listKind = kind;
+  for (const [id, value] of [['tab-proteins', 'proteins'], ['tab-families', 'families']]) {
+    $(id).classList.toggle('active', value === kind);
+    $(id).setAttribute('aria-pressed', String(value === kind));
+  }
+}
+
+/** Charge le catalogue courant (liste + onglet) avec le filtre `term`. */
+async function loadList(term) {
+  setListKind(listKind);
+  const label = listScope === 'private' ? 'Private' : 'Public';
+  $('search-title').textContent = `${label} ${listKind === 'families' ? 'families' : 'proteins'}`;
+
+  if (listKind === 'families') {
+    cancelProteinSearch();
+    await showFamilyList(listScope, term);
+  } else {
+    cancelFamilyList();
+    await showProteinList(listScope, term);
+  }
+}
+
+/** Boutons Public / Private : ouvre le panneau sur cette liste, catalogue courant. */
+async function openScopePanel(scope) {
+  listScope = scope;
+  clearTimeout(listTimer);
+  openPanel('search-panel');
+
+  const input = $('protein-search');
+  input.value = '';
+  await loadList('');
+  input.focus();
+  input.select();
+}
+
+/** Onglets Proteins / Families : change de catalogue en gardant la liste choisie. */
+async function switchListKind(kind) {
+  if (kind === listKind) return;
+  clearTimeout(listTimer);
+  openPanel('search-panel');
+  setListKind(kind);
+
+  const input = $('protein-search');
+  input.value = '';
+  await loadList('');
+  input.focus();
+}
+
 const closeSearch = () => closePanel('search-panel');
 
 // --- Contrôles 3D ----------------------------------------------------------
@@ -91,14 +142,17 @@ function resetStudio() {
 
 // --- Événements ------------------------------------------------------------
 
-$('search-toggle').addEventListener('click', () => {
-  if ($('search-panel').hidden) openSearch();
-  else closeSearch();
-});
+$('public-toggle').addEventListener('click', () => openScopePanel('public'));
+$('private-toggle').addEventListener('click', () => openScopePanel('private'));
 $('search-close').addEventListener('click', closeSearch);
-$('family-toggle').addEventListener('click', showFamilies);
+$('tab-proteins').addEventListener('click', () => switchListKind('proteins'));
+$('tab-families').addEventListener('click', () => switchListKind('families'));
 
-$('protein-search').addEventListener('input', (event) => scheduleProteinSearch(event.target.value));
+$('protein-search').addEventListener('input', (event) => {
+  const term = event.target.value;
+  clearTimeout(listTimer);
+  listTimer = setTimeout(() => loadList(term), 250);
+});
 
 $('model-toggle').addEventListener('click', () => {
   setTardigradeVisible($('model-toggle').getAttribute('aria-checked') !== 'true');
@@ -136,12 +190,12 @@ document.addEventListener('keydown', (event) => {
 
   if (event.key === '/' && !typing) {
     event.preventDefault();
-    openSearch();
+    openScopePanel('public');
   }
 
-  if(event.key === '*' && !typing) {
+  if (event.key === '*' && !typing) {
     event.preventDefault();
-    showFamilies();
+    openScopePanel('private');
   }
 
   if (event.key === 'Escape') {

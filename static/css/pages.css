@@ -190,6 +190,7 @@ a.card:hover { border-color: #18253640; }
   color: #404b56;
 }
 .manage-page .field input,
+.manage-page .field select,
 .manage-page .field textarea {
   width: 100%;
   min-height: 44px;

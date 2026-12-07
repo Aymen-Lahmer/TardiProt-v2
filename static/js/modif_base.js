@@ -5,6 +5,7 @@ const formStatus = document.getElementById("form-status");
 const proteinList = document.getElementById("protein-list");
 const listStatus = document.getElementById("list-status");
 const searchInput = document.getElementById("protein-search");
+const visibilitySelect = document.getElementById("visibility");
 
 const EMPTY = "\u2014";
 
@@ -27,7 +28,8 @@ function setStatus(node, message, isError) {
 async function loadProteins() {
   listStatus.textContent = "Loading...";
   try {
-    const url = "/api/proteins/" + (currentQuery ? "?q=" + encodeURIComponent(currentQuery) : "");
+    const url = "/api/proteins/?scope=" + encodeURIComponent(visibilitySelect.value)
+      + (currentQuery ? "&q=" + encodeURIComponent(currentQuery) : "");
     const response = await fetch(url);
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
@@ -86,7 +88,8 @@ async function deleteProtein(protein, button) {
 
   button.disabled = true;
   try {
-    const response = await fetch("/api/proteins/delete/?name=" + encodeURIComponent(protein.name), {
+    const response = await fetch("/api/proteins/delete/?name=" + encodeURIComponent(protein.name)
+      + "&visibility=" + encodeURIComponent(visibilitySelect.value), {
       method: "DELETE",
       headers: { "X-CSRFToken": csrfToken() },
     });
@@ -152,6 +155,7 @@ addForm.addEventListener("submit", async function (event) {
 
   const formData = new FormData(addForm);
   const payload = {
+    visibility: visibilitySelect.value,
     name: (formData.get("name") || "").trim(),
     full_name: (formData.get("full_name") || "").trim(),
     family: (formData.get("family") || "").trim(),
@@ -208,5 +212,8 @@ searchInput.addEventListener("input", function () {
     loadProteins();
   }, 250);
 });
+
+// Changer de liste (publique / privée) recharge les protéines correspondantes.
+visibilitySelect.addEventListener("change", loadProteins);
 
 loadProteins();

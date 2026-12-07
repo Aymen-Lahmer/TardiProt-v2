@@ -13,6 +13,9 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # Tous les fichiers servis au navigateur vivent ici.
 STATIC_DIR = BASE_DIR / 'static'
 
+# Données lues et écrites par l'API (hors de static/, donc non servies au navigateur).
+DATA_DIR = BASE_DIR / 'data'
+
 # Clé de développement uniquement : à remplacer avant toute mise en ligne.
 SECRET_KEY = 'django-insecure-demo-tardigrade-js'
 

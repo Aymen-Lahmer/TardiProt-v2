@@ -2,26 +2,43 @@ import { closePanels } from './main.js';
 
 const $ = (id) => document.getElementById(id);
 const state = {
-  proteinTimer: 0,
   proteinAbort: null,
+  // Liste affichée par le panneau : 'public' ou 'private'.
+  scope: 'public',
 };
 
 // --- Protéines (API Django) ------------------------------------------------
 
-export function scheduleProteinSearch(term) {
-  clearTimeout(state.proteinTimer);
+export function setProteinScope(scope) {
+  state.scope = scope === 'private' ? 'private' : 'public';
+}
+
+/** Annule la requête en cours (quand le panneau passe aux familles). */
+export function cancelProteinSearch() {
   state.proteinAbort?.abort();
-  state.proteinTimer = setTimeout(() => searchProteins(term), 250);
+}
+
+/** Charge la liste demandée (publique ou privée), filtrée par `term` s'il est fourni. */
+export async function showProteinList(scope, term = '') {
+  setProteinScope(scope);
+  state.proteinAbort?.abort();
+  await searchProteins(term.trim());
 }
 
 async function searchProteins(term) {
   const controller = new AbortController();
   state.proteinAbort = controller;
+  const scope = state.scope;
 
   try {
-    const response = await fetch(`/api/proteins/?q=${encodeURIComponent(term)}`, {
+    const params = new URLSearchParams({ scope });
+    if (term) params.set('q', term);
+    const response = await fetch(`/api/proteins/?${params}`, {
       signal: controller.signal,
     });
+    if (response.status === 403) {
+      throw new Error('Private proteins are only available from this machine.');
+    }
     if (!response.ok) throw new Error('The Django protein API is unreachable.');
     const data = await response.json();
     renderProteins(data.results, term);
@@ -37,18 +54,20 @@ function renderProteins(results, term, errorMessage) {
   container.replaceChildren();
 
   if (errorMessage) {
-    note.textContent = `${errorMessage} Start the site with “python manage.py runserver”.`;
+    note.textContent = errorMessage;
     return;
   }
+
+  const scope = state.scope === 'private' ? 'private' : 'public';
 
   if (!results.length) {
     note.textContent = term
-      ? 'No protein matches this name in the database.'
-      : 'Type a protein name — results come from the Django API.';
+      ? `No ${scope} protein matches this name.`
+      : `No ${scope} protein in this list yet.`;
     return;
   }
 
-  note.textContent = `${results.length} protein${results.length > 1 ? 's' : ''} from the Django API.`;
+  note.textContent = `${results.length} ${scope} protein${results.length > 1 ? 's' : ''} from the Django API.`;
 
   for (const protein of results) {
     const button = document.createElement('button');

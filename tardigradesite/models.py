@@ -1,1 +1,1 @@
-"""Les protéines sont stockées dans static/data/proteins_data.json."""
+"""Les protéines sont stockées dans data/proteins_data.json."""

@@ -5,60 +5,38 @@ const $ = (id) => document.getElementById(id);
 
 // --- Famille de protéines (API Django) -------------------------------------
 
-/** Charge les familles une seule fois : la liste et les cartes partagent la même réponse. */
-let familiesCache = null;
+/** Une entrée par liste : le carrousel lit la publique, le panneau lit les deux. */
+const familiesCache = new Map();
 
-async function fetchFamilies() {
-  if (familiesCache) return familiesCache;
-  const response = await fetch('/api/family/');
+async function fetchFamilies(scope = 'public') {
+  if (familiesCache.has(scope)) return familiesCache.get(scope);
+  const response = await fetch(`/api/family/?scope=${scope}`);
+  if (response.status === 403) {
+    throw new Error('Private families are only available from this machine.');
+  }
   if (!response.ok) throw new Error('The Django family API is unreachable.');
   const { family } = await response.json();
   // Le fichier mélange deux formes : une famille encapsulée sous `protein_family`, et des familles à plat.
-  familiesCache = family.map((entry) => entry.protein_family ?? entry);
-  return familiesCache;
+  // `visibility` vient de la liste interrogée, pas du fichier : chaque carte sait d'où elle vient.
+  const records = family.map((entry) => ({ ...(entry.protein_family ?? entry), visibility: scope }));
+  familiesCache.set(scope, records);
+  return records;
 }
 
-/** Liste les familles dans le panneau de recherche ; un clic ouvre la fiche. */
-export async function showFamilies() {
-  closePanels('search-panel');
-  $('search-panel').hidden = false;
-  const container = $('protein-results');
-  const note = $('proteins-note');
-  container.replaceChildren();
-  note.textContent = 'Loading families from the Django API…';
+// --- Liste des familles (panneau Public / Private) -------------------------
 
-  try {
-    const families = await fetchFamilies();
+// Évite qu'une réponse lente écrase la liste demandée entre-temps.
+let familyListRequest = 0;
 
-    note.textContent = `${families.length} protein families from the Django API.`;
-    for (const info of families) {
-      const button = document.createElement('button');
-      button.type = 'button';
-
-      const name = document.createElement('span');
-      name.textContent = info.acronym;
-
-      const description = document.createElement('span');
-      description.className = 'description';
-      description.textContent = info.full_name;
-
-      const copy = document.createElement('span');
-      copy.className = 'result-copy';
-      copy.append(name, description);
-
-      button.append(copy);
-      button.addEventListener('click', () => showFamilyDetails(info));
-      container.append(button);
-    }
-  } catch (error) {
-    note.textContent = `${error.message} Start the site with “python manage.py runserver”.`;
-  }
+/** Ignore la réponse d'une liste de familles déjà remplacée (panneau passé aux protéines). */
+export function cancelFamilyList() {
+  familyListRequest += 1;
 }
 
-function showFamilyDetails(info) {
+function openFamilyDetails(info) {
   const mechanism = info.mechanism || {};
-
   openDetails({
+    kind: 'Protein family',
     title: `${info.acronym} — ${info.full_name}`,
     description: info.main_function,
     meta: [
@@ -69,6 +47,65 @@ function showFamilyDetails(info) {
     sections: familySections(info),
     link: null,
   });
+}
+
+/** Affiche les familles de la liste demandée, filtrées par `term` s'il est fourni. */
+export async function showFamilyList(scope = 'public', term = '') {
+  const request = ++familyListRequest;
+  const container = $('protein-results');
+  const note = $('proteins-note');
+  const needle = term.trim().toLowerCase();
+  container.replaceChildren();
+  note.textContent = 'Loading families from the Django API…';
+
+  try {
+    const families = await fetchFamilies(scope);
+    if (request !== familyListRequest) return;
+
+    const results = needle
+      ? families.filter((info) =>
+          [info.acronym, info.full_name, info.main_function]
+            .some((value) => (value || '').toLowerCase().includes(needle)),
+        )
+      : families;
+
+    if (!results.length) {
+      note.textContent = needle
+        ? `No ${scope} family matches this name.`
+        : `No ${scope} family in this list yet.`;
+      return;
+    }
+
+    note.textContent = `${results.length} ${scope} ${results.length > 1 ? 'families' : 'family'} from the Django API.`;
+
+    for (const info of results) {
+      const button = document.createElement('button');
+      button.type = 'button';
+
+      const copy = document.createElement('span');
+      copy.className = 'result-copy';
+
+      const name = document.createElement('span');
+      name.textContent = info.acronym;
+
+      const description = document.createElement('span');
+      description.className = 'description';
+      description.textContent = info.full_name || '';
+
+      copy.append(name, description);
+
+      const hint = document.createElement('span');
+      hint.className = 'hint';
+      hint.textContent = (info.studied_species || [])[0] || '';
+
+      button.append(copy, hint);
+      button.addEventListener('click', () => openFamilyDetails(info));
+      container.append(button);
+    }
+  } catch (error) {
+    if (request !== familyListRequest) return;
+    note.textContent = error.message;
+  }
 }
 
 // --- Carrousel des familles ------------------------------------------------
@@ -102,6 +139,11 @@ export function openFamilyCover(info) {
   familyCoverTrigger = document.activeElement;
 
   closePanels();
+  const visibility = info.visibility === 'private' ? 'private' : 'public';
+  const badge = $('family-expanded-visibility');
+  badge.textContent = visibility === 'private' ? 'Private' : 'Public';
+  badge.dataset.scope = visibility;
+  badge.hidden = false;
   $('family-expanded-title').textContent = `${info.acronym} — ${info.full_name}`;
   $('family-expanded-description').textContent = info.main_function;
   renderMeta($('family-expanded-meta'), [
@@ -134,7 +176,12 @@ export async function renderFamilyDeck() {
   const note = $('family-deck-note');
 
   try {
-    const families = await fetchFamilies();
+    // Les deux listes : sans accès à la privée (403 hors machine locale), seule la publique reste.
+    const [publicFamilies, privateFamilies] = await Promise.all([
+      fetchFamilies('public'),
+      fetchFamilies('private').catch(() => []),
+    ]);
+    const families = [...publicFamilies, ...privateFamilies];
     container.replaceChildren();
 
     families.forEach((info, index) => {
@@ -160,7 +207,12 @@ export async function renderFamilyDeck() {
         inner.append(element);
       }
 
-      card.append(inner);
+      const badge = document.createElement('span');
+      badge.className = 'visibility-tag';
+      badge.dataset.scope = info.visibility === 'private' ? 'private' : 'public';
+      badge.textContent = info.visibility === 'private' ? 'Private' : 'Public';
+
+      card.append(inner, badge);
 
       card.addEventListener('mouseenter', () => {
         if (performance.now() < familyFocusLock) return;

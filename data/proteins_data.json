@@ -142,26 +142,6 @@
     "description": "Enzyme de synthèse du tréhalose impliquée dans la vitrification cellulaire. Structure 3D illustrée via l'homologue expérimental PDB 5HVM."
   },
   {
-    "name": "test",
-    "full_name": "fgfgfgfgfgfg",
-    "family": "CGDGDGDG",
-    "uniprot_id": "PODOW3",
-    "pdb_id": "FFJD",
-    "length_aa": 345,
-    "molecular_weight_kda": 40.0,
-    "structure_type": "Prediction",
-    "disorder_level": "3",
-    "localization": "tro",
-    "log2_fc": 2.0,
-    "adj_p_value": 0.05,
-    "status": "Overexpressed",
-    "active_conditions": [
-      "radiation"
-    ],
-    "sequence": "AAAAHAHHAHAGAGAGAGAGGAJGAAGAA",
-    "description": "Enzyme de synthèse du tréhalose impliquée dans la vitrification cellulaire. Structure 3D illustrée via l'homologue expérimental PDB 5HVM"
-  },
-  {
     "name": "ghgh",
     "full_name": "bivefu",
     "family": "gcgcg",

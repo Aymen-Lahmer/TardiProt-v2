@@ -4,7 +4,7 @@
  * Sources :
  * - RCSB PDB : structures expérimentales et informations (masse, longueur)
  * - AlphaFold DB : modèles prédits
- * - static/data/proteins.json : descriptions et informations locales
+ * - /api/proteins/ (data/proteins_data.json) : descriptions et informations locales
  * - Django (/rcsb/ et /api/proteins/) : fichiers .cif et liste des protéines
  *
  * Ordre du fichier : viewer -> éléments HTML -> recherches -> chargements
@@ -468,7 +468,7 @@ async function showProteinInfo(proteinId, uniprotId = null) {
 
 
 // ============================================================
-// 11. INFORMATIONS ISSUES DE static/data/proteins.json
+// 11. INFORMATIONS ISSUES DE L'API /api/proteins/ (data/proteins_data.json)
 // ============================================================
 
 async function showLocalProteinInfo(pdbId, uniprotId) {
@@ -486,7 +486,7 @@ async function showLocalProteinInfo(pdbId, uniprotId) {
 
     try {
 
-        const response = await fetch("/static/data/proteins_data.json");
+        const response = await fetch("/api/proteins/");
 
         if (!response.ok) {
             throw new Error("HTTP " + response.status);

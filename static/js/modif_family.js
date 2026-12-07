@@ -4,6 +4,7 @@ const formStatus = document.getElementById("form-status");
 const familyList = document.getElementById("family-list");
 const listStatus = document.getElementById("list-status");
 const searchInput = document.getElementById("family-search");
+const visibilitySelect = document.getElementById("visibility");
 
 // Terme tapé dans la recherche (vide = toute la base)
 let currentQuery = "";
@@ -148,7 +149,7 @@ document.querySelectorAll("[data-add]").forEach(function (button) {
 async function loadFamilies() {
   listStatus.textContent = "Loading...";
   try {
-    const response = await fetch("/api/family/");
+    const response = await fetch("/api/family/?scope=" + encodeURIComponent(visibilitySelect.value));
     if (!response.ok) throw new Error("HTTP " + response.status);
     const data = await response.json();
     familiesCache = (data.family || []).map(familyInfo);
@@ -214,7 +215,8 @@ async function deleteFamily(info, button) {
 
   button.disabled = true;
   try {
-    const response = await fetch("/api/family/delete/?acronym=" + encodeURIComponent(info.acronym), {
+    const response = await fetch("/api/family/delete/?acronym=" + encodeURIComponent(info.acronym)
+      + "&visibility=" + encodeURIComponent(visibilitySelect.value), {
       method: "DELETE",
       headers: { "X-CSRFToken": csrfToken() },
     });
@@ -240,6 +242,7 @@ addForm.addEventListener("submit", async function (event) {
     reversibility: text("reversibility"),
   };
   const payload = {
+    visibility: visibilitySelect.value,
     acronym: text("acronym"),
     full_name: text("full_name"),
     source_organism: text("source_organism"),
@@ -284,5 +287,8 @@ searchInput.addEventListener("input", function () {
   currentQuery = searchInput.value.trim();
   renderList(familiesCache);
 });
+
+// Changer de liste (publique / privée) recharge les familles correspondantes.
+visibilitySelect.addEventListener("change", loadFamilies);
 
 loadFamilies();

@@ -12,7 +12,6 @@ fonctionne avec un simple « manage.py runserver », sans collectstatic.
 """
 
 from django.urls import path, re_path
-from django.views.static import serve
 
 from . import views
 from .settings import STATIC_DIR
@@ -24,7 +23,7 @@ urlpatterns = [
     path('api/proteins/delete/', views.delete_protein, name='delete_protein'),
     path('api/family/', views.family, name='family'),
     path('api/family/delete/', views.delete_family, name='delete_family'),
-    re_path(r'^static/(?P<path>.+)$', serve, {'document_root': str(STATIC_DIR)}),
+    re_path(r'^static/(?P<path>.+)$', views.serve_static, {'document_root': str(STATIC_DIR)}),
     path('rcsb/', views.get_rcsb_cif, name='rcsb_cif'),
     path('<str:name>/', views.page, name='page'),
     

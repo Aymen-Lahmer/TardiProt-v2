@@ -38,7 +38,7 @@
       "desiccation"
     ],
     "sequence": "MPYEKHVEQTVVEKTEQPGHSSTHHAPAQRTVAREQEEVVHKEFTHTDIRVPHIDAPPPIIAASAVGLAEEIVSHGFQASAARISGASTEVDMRPSPKLAEEARRDAERYQKEHEMINRQAEATLQKKAEEYRHQTEAEAEKIRRELEKQHERDIQFRKDLIDQTIEKQKREVDLEAKMAKRELDREAQLAKEALERSRMATNVEVTLDTAAGHTVSGGTTVSSVDKVETVRERKHH",
-    "description": "Protéine cytosolique thermostable de Ramazzottius varieornatus fortement sur-exprimée lors de l'anhydrobiose pour stabiliser le milieu intracellulaire."
+    "description": "Thermostable cytosolic protein from Ramazzottius varieornatus that is strongly upregulated during anhydrobiosis to stabilize the intracellular environment."
   },
   {
     "name": "CAHS-8",
@@ -58,7 +58,7 @@
       "desiccation"
     ],
     "sequence": "MSGRNVESHMERNEKVVVNNSGHADVKKQQQQVEHTEFTHTEVKAPLIHPAPPIISTGAAGLAEEIVGQGFTASAARISGGTAEIHLQPSAAMTEEARRDQERYRQEQESIAKQQEREMEKKTEAYRKTAEAEAEKIRKELEKQHARDVEFRKDLIESTIDRQKREVDLEAKMAKRELDREGQLAKEALERSRLATNVEVNFDSAAGHTVSGGTTVSTSDKMEIKRN",
-    "description": "Protéine de Hypsibius exemplaris (structure PDB 9RKP) s'auto-assemblant en réseau de filaments (gel moléculaire) dans le cytosol pour empêcher l'effondrement cellulaire sous déshydratation extrême."
+    "description": "Protein from Hypsibius exemplaris (PDB structure 9RKP) that self-assembles into a filament network (molecular gel) in the cytosol to prevent cellular collapse under extreme dehydration conditions."
   },
   {
     "name": "SAHS-1",
@@ -78,7 +78,7 @@
       "desiccation"
     ],
     "sequence": "",
-    "description": "Protéine sécrétée thermostable de Ramazzottius varieornatus (structure PDB 4R5J en tonneau bêta) protégeant les composants extracellulaires en anhydrobiose."
+    "description": "Thermostable secreted protein from Ramazzottius varieornatus (PDB structure 4R5J, beta-barrel fold) that protects extracellular components during anhydrobiosis."
   },
   {
     "name": "RvLEAM",
@@ -98,7 +98,7 @@
       "desiccation"
     ],
     "sequence": "MFLARNAGRAGYRGVVAYQQAASFSVSSAKAAGSRSSGGSDAGDYAREAAEHAKAGLKDLKNEASWKAKGVANQAAGAFERAKDTVKEGVHDMKRSGSRVFEQGQEEVEAGAQHAKAGYQSAKNAAQDTAATLKDKAGSAWNQAKHVVEDKGEDVVEAVKDTASKVWGKAKHVAEDVKENAQSPGGIADKASDVWSAAKDKAADVLSGAKHTAENLAHKAQAAIHDATASSGSQSQSQSQSQYRQGQQQGRQDQQQSKSQWGQTSPQSPDGFRPQAGQGPQGGKGPGQAGGRR",
-    "description": "Protéine LEA mitochondriale de Ramazzottius varieornatus prévenant l'agrégation des protéines mitochondriales lors de la dessiccation."
+    "description": "Mitochondrial LEA protein from Ramazzottius varieornatus that prevents mitochondrial protein aggregation during desiccation."
   },
   {
     "name": "MIRA8_c11410",
@@ -118,7 +118,7 @@
       "desiccation"
     ],
     "sequence": "",
-    "description": "Protéine de la famille LEA identifiée dans les études transcriptomiques de cryptobiose chez le tardigrade (sous-exprimée avec log2FC = -1.38)."
+    "description": "LEA family protein identified in transcriptomic studies of tardigrade cryptobiosis (downregulated, with a log2 fold change of -1.38)."
   },
   {
     "name": "TPS (Modèle 5HVM)",
@@ -139,7 +139,7 @@
       "cryobiose"
     ],
     "sequence": "MPSLENSTQNEARLLLVSNRLPITIKRSEDGKYDFSMSSGGLVSGLSGLSKSTTFQWYGWPGLEVPEEEIPVVKQRLKDEYGAIPVFIDDELADRHYNGFSNSILWPLFHYHPGEITFDESAWEAYKEANRLFAKAVAKEVQDGDLIWVHDYHLMLLPEMLREEIGDSKENVKIGFFLHTPFPSSEIYRILPVRNELLLGVLHCDLIGFHTYDYTRHFLSACSRLLGLATTPNGIEFQGKVIACGAFPIGIDPEKFQEGLKKEKVQKRIAQLEQKFQGVKLMVGVDRLDYIKGVPQKLHALEVFLSDHPEWVGKVVLVQVAVPSRQDVEEYQNLRAVVNELVGRINGKFGTVEFMPIHFLHKSVNFDELIALYAVSDACIVSSTRDGMNLVAYEYIASQQKRHGVLVLSEFAGAAQSLNGSIIINPWNTEELAGAYQEAVTMSDEQRALNFSKLDKYVNKYTSAFWGQSFVTELNRISAHSAGKFQSRKAKLPESADAEKPMNGSGESEESQTTQ",
-    "description": "Enzyme de synthèse du tréhalose impliquée dans la vitrification cellulaire. Structure 3D illustrée via l'homologue expérimental PDB 5HVM."
+    "description": "Trehalose synthesis enzyme involved in cellular vitrification. The 3D structure is represented using the experimentally determined homologous structure from PDB entry 5HVM."
   },
   {
     "name": "ghgh",

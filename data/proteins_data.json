@@ -140,25 +140,5 @@
     ],
     "sequence": "MPSLENSTQNEARLLLVSNRLPITIKRSEDGKYDFSMSSGGLVSGLSGLSKSTTFQWYGWPGLEVPEEEIPVVKQRLKDEYGAIPVFIDDELADRHYNGFSNSILWPLFHYHPGEITFDESAWEAYKEANRLFAKAVAKEVQDGDLIWVHDYHLMLLPEMLREEIGDSKENVKIGFFLHTPFPSSEIYRILPVRNELLLGVLHCDLIGFHTYDYTRHFLSACSRLLGLATTPNGIEFQGKVIACGAFPIGIDPEKFQEGLKKEKVQKRIAQLEQKFQGVKLMVGVDRLDYIKGVPQKLHALEVFLSDHPEWVGKVVLVQVAVPSRQDVEEYQNLRAVVNELVGRINGKFGTVEFMPIHFLHKSVNFDELIALYAVSDACIVSSTRDGMNLVAYEYIASQQKRHGVLVLSEFAGAAQSLNGSIIINPWNTEELAGAYQEAVTMSDEQRALNFSKLDKYVNKYTSAFWGQSFVTELNRISAHSAGKFQSRKAKLPESADAEKPMNGSGESEESQTTQ",
     "description": "Trehalose synthesis enzyme involved in cellular vitrification. The 3D structure is represented using the experimentally determined homologous structure from PDB entry 5HVM."
-  },
-  {
-    "name": "ghgh",
-    "full_name": "bivefu",
-    "family": "gcgcg",
-    "uniprot_id": "vieh",
-    "pdb_id": "gmgmgm",
-    "length_aa": 12,
-    "molecular_weight_kda": 3333.0,
-    "structure_type": "pred",
-    "disorder_level": "fhfhfh",
-    "localization": "fff",
-    "log2_fc": -7.0,
-    "adj_p_value": 1.0,
-    "status": "Over",
-    "active_conditions": [
-      "rad"
-    ],
-    "sequence": "FAFAFAFAFAFFAFA",
-    "description": "vivhehve"
   }
 ]

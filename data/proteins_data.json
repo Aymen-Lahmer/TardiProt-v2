@@ -121,7 +121,7 @@
     "description": "LEA family protein identified in transcriptomic studies of tardigrade cryptobiosis (downregulated, with a log2 fold change of -1.38)."
   },
   {
-    "name": "TPS (Modèle 5HVM)",
+    "name": "TPS",
     "full_name": "Alpha, alpha-trehalose-phosphate synthase (UDP-forming)",
     "family": "Metabolisme",
     "uniprot_id": "",

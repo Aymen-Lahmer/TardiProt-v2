@@ -140,5 +140,805 @@
     ],
     "sequence": "MPSLENSTQNEARLLLVSNRLPITIKRSEDGKYDFSMSSGGLVSGLSGLSKSTTFQWYGWPGLEVPEEEIPVVKQRLKDEYGAIPVFIDDELADRHYNGFSNSILWPLFHYHPGEITFDESAWEAYKEANRLFAKAVAKEVQDGDLIWVHDYHLMLLPEMLREEIGDSKENVKIGFFLHTPFPSSEIYRILPVRNELLLGVLHCDLIGFHTYDYTRHFLSACSRLLGLATTPNGIEFQGKVIACGAFPIGIDPEKFQEGLKKEKVQKRIAQLEQKFQGVKLMVGVDRLDYIKGVPQKLHALEVFLSDHPEWVGKVVLVQVAVPSRQDVEEYQNLRAVVNELVGRINGKFGTVEFMPIHFLHKSVNFDELIALYAVSDACIVSSTRDGMNLVAYEYIASQQKRHGVLVLSEFAGAAQSLNGSIIINPWNTEELAGAYQEAVTMSDEQRALNFSKLDKYVNKYTSAFWGQSFVTELNRISAHSAGKFQSRKAKLPESADAEKPMNGSGESEESQTTQ",
     "description": "Trehalose synthesis enzyme involved in cellular vitrification. The 3D structure is represented using the experimentally determined homologous structure from PDB entry 5HVM."
+  },
+  {
+    "name": "Dsup_SIM_01",
+    "family": "Dsup",
+    "normal_ua": 44.92,
+    "cryptobiosis_ua": 303.42,
+    "log2_fc": 2.75588635,
+    "p_value": 1.6826724e-06,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 1.7280433e-05,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "Dsup_SIM_02",
+    "family": "Dsup",
+    "normal_ua": 157.2,
+    "cryptobiosis_ua": 31.55,
+    "log2_fc": -2.31688931,
+    "p_value": 0.00036320686,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000938395225,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "Dsup_SIM_03",
+    "family": "Dsup",
+    "normal_ua": 158.42,
+    "cryptobiosis_ua": 373.73,
+    "log2_fc": 1.23824189,
+    "p_value": 0.0074487444,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.0137939711,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "Dsup_SIM_04",
+    "family": "Dsup",
+    "normal_ua": 192.2,
+    "cryptobiosis_ua": 59.83,
+    "log2_fc": -1.68366737,
+    "p_value": 0.013331412,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.02221902,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "Dsup_SIM_05",
+    "family": "Dsup",
+    "normal_ua": 328.0,
+    "cryptobiosis_ua": 268.87,
+    "log2_fc": -0.28678702,
+    "p_value": 0.86644144,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.884123918,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "Dsup_SIM_06",
+    "family": "Dsup",
+    "normal_ua": 116.93,
+    "cryptobiosis_ua": 67.02,
+    "log2_fc": -0.80298153,
+    "p_value": 0.11583824,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.152418737,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "Dsup_SIM_07",
+    "family": "Dsup",
+    "normal_ua": 55.6,
+    "cryptobiosis_ua": 6.07,
+    "log2_fc": -3.19531646,
+    "p_value": 0.00010287954,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000395690538,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "Dsup_SIM_08",
+    "family": "Dsup",
+    "normal_ua": 262.32,
+    "cryptobiosis_ua": 459.71,
+    "log2_fc": 0.80939624,
+    "p_value": 0.11340238,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.152418737,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "Dsup_SIM_09",
+    "family": "Dsup",
+    "normal_ua": 165.81,
+    "cryptobiosis_ua": 188.38,
+    "log2_fc": 0.18411479,
+    "p_value": 0.70101511,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.761972946,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "Dsup_SIM_10",
+    "family": "Dsup",
+    "normal_ua": 408.62,
+    "cryptobiosis_ua": 1764.44,
+    "log2_fc": 2.11037865,
+    "p_value": 0.00093281567,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.00212003561,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "CAHS_SIM_01",
+    "family": "CAHS",
+    "normal_ua": 309.92,
+    "cryptobiosis_ua": 318.74,
+    "log2_fc": 0.04048422,
+    "p_value": 0.89048932,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.89048932,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "CAHS_SIM_02",
+    "family": "CAHS",
+    "normal_ua": 270.77,
+    "cryptobiosis_ua": 138.45,
+    "log2_fc": -0.96770285,
+    "p_value": 0.0058426158,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.0112357996,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "CAHS_SIM_03",
+    "family": "CAHS",
+    "normal_ua": 388.3,
+    "cryptobiosis_ua": 620.72,
+    "log2_fc": 0.67677092,
+    "p_value": 0.091376929,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.13053847,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "CAHS_SIM_04",
+    "family": "CAHS",
+    "normal_ua": 114.13,
+    "cryptobiosis_ua": 20.81,
+    "log2_fc": -2.4553292,
+    "p_value": 0.00015748895,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000463202794,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "CAHS_SIM_05",
+    "family": "CAHS",
+    "normal_ua": 88.74,
+    "cryptobiosis_ua": 624.26,
+    "log2_fc": 2.81449057,
+    "p_value": 5.0616578e-05,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000210902408,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "CAHS_SIM_06",
+    "family": "CAHS",
+    "normal_ua": 80.66,
+    "cryptobiosis_ua": 213.63,
+    "log2_fc": 1.40518895,
+    "p_value": 0.00052575392,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.00125179505,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "CAHS_SIM_07",
+    "family": "CAHS",
+    "normal_ua": 224.22,
+    "cryptobiosis_ua": 933.67,
+    "log2_fc": 2.05799776,
+    "p_value": 0.00037535809,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000938395225,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "CAHS_SIM_08",
+    "family": "CAHS",
+    "normal_ua": 398.34,
+    "cryptobiosis_ua": 45.93,
+    "log2_fc": -3.11649167,
+    "p_value": 1.2090475e-06,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 1.7280433e-05,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "CAHS_SIM_09",
+    "family": "CAHS",
+    "normal_ua": 201.08,
+    "cryptobiosis_ua": 66.87,
+    "log2_fc": -1.58833857,
+    "p_value": 0.002872459,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.00598428958,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "CAHS_SIM_10",
+    "family": "CAHS",
+    "normal_ua": 376.54,
+    "cryptobiosis_ua": 305.87,
+    "log2_fc": -0.29988452,
+    "p_value": 0.31711297,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.375284872,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "SAHS_SIM_01",
+    "family": "SAHS",
+    "normal_ua": 129.67,
+    "cryptobiosis_ua": 116.49,
+    "log2_fc": -0.15463863,
+    "p_value": 0.59220409,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.658004544,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "SAHS_SIM_02",
+    "family": "SAHS",
+    "normal_ua": 114.71,
+    "cryptobiosis_ua": 22.97,
+    "log2_fc": -2.3201684,
+    "p_value": 1.9851567e-05,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000134833069,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "SAHS_SIM_03",
+    "family": "SAHS",
+    "normal_ua": 255.77,
+    "cryptobiosis_ua": 139.42,
+    "log2_fc": -0.87540952,
+    "p_value": 0.12026646,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.154187769,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "SAHS_SIM_04",
+    "family": "SAHS",
+    "normal_ua": 32.18,
+    "cryptobiosis_ua": 79.79,
+    "log2_fc": 1.31004362,
+    "p_value": 0.0093989018,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.0162050031,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "SAHS_SIM_05",
+    "family": "SAHS",
+    "normal_ua": 223.44,
+    "cryptobiosis_ua": 69.83,
+    "log2_fc": -1.6779686,
+    "p_value": 0.00027511826,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000764217389,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "SAHS_SIM_06",
+    "family": "SAHS",
+    "normal_ua": 61.43,
+    "cryptobiosis_ua": 243.71,
+    "log2_fc": 1.98815016,
+    "p_value": 0.00013628024,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000454267467,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "SAHS_SIM_07",
+    "family": "SAHS",
+    "normal_ua": 88.58,
+    "cryptobiosis_ua": 10.51,
+    "log2_fc": -3.07521833,
+    "p_value": 2.4484159e-05,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000136023106,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "SAHS_SIM_08",
+    "family": "SAHS",
+    "normal_ua": 58.78,
+    "cryptobiosis_ua": 439.57,
+    "log2_fc": 2.90269566,
+    "p_value": 2.1482367e-07,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 8.252414e-06,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "SAHS_SIM_09",
+    "family": "SAHS",
+    "normal_ua": 87.99,
+    "cryptobiosis_ua": 154.21,
+    "log2_fc": 0.80948485,
+    "p_value": 0.028862399,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.0450974984,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "SAHS_SIM_10",
+    "family": "SAHS",
+    "normal_ua": 33.84,
+    "cryptobiosis_ua": 39.55,
+    "log2_fc": 0.22494813,
+    "p_value": 0.33628169,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.382138284,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "LEA_SIM_01",
+    "family": "LEA",
+    "normal_ua": 296.61,
+    "cryptobiosis_ua": 476.98,
+    "log2_fc": 0.68536154,
+    "p_value": 0.095536236,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.132689217,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "LEA_SIM_02",
+    "family": "LEA",
+    "normal_ua": 80.29,
+    "cryptobiosis_ua": 559.86,
+    "log2_fc": 2.80177389,
+    "p_value": 4.1288654e-05,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.00020644327,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "LEA_SIM_03",
+    "family": "LEA",
+    "normal_ua": 398.81,
+    "cryptobiosis_ua": 78.93,
+    "log2_fc": -2.33705593,
+    "p_value": 2.1573291e-05,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000134833069,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "LEA_SIM_04",
+    "family": "LEA",
+    "normal_ua": 80.47,
+    "cryptobiosis_ua": 70.92,
+    "log2_fc": -0.1822585,
+    "p_value": 0.28234967,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.344328866,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "LEA_SIM_05",
+    "family": "LEA",
+    "normal_ua": 492.17,
+    "cryptobiosis_ua": 146.47,
+    "log2_fc": -1.74855152,
+    "p_value": 0.00015668773,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000463202794,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "LEA_SIM_06",
+    "family": "LEA",
+    "normal_ua": 496.26,
+    "cryptobiosis_ua": 1173.77,
+    "log2_fc": 1.24198166,
+    "p_value": 0.029897295,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.0452989318,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "LEA_SIM_07",
+    "family": "LEA",
+    "normal_ua": 335.94,
+    "cryptobiosis_ua": 38.76,
+    "log2_fc": -3.11556311,
+    "p_value": 3.3009656e-07,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 8.252414e-06,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "LEA_SIM_08",
+    "family": "LEA",
+    "normal_ua": 73.62,
+    "cryptobiosis_ua": 311.07,
+    "log2_fc": 2.07906961,
+    "p_value": 4.8935562e-05,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000210902408,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "LEA_SIM_09",
+    "family": "LEA",
+    "normal_ua": 402.11,
+    "cryptobiosis_ua": 466.11,
+    "log2_fc": 0.21308025,
+    "p_value": 0.32274499,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.375284872,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "LEA_SIM_10",
+    "family": "LEA",
+    "normal_ua": 395.97,
+    "cryptobiosis_ua": 222.52,
+    "log2_fc": -0.83145612,
+    "p_value": 0.031517261,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.0463489132,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "Metabolisme_SIM_01",
+    "family": "Metabolisme",
+    "normal_ua": 158.11,
+    "cryptobiosis_ua": 256.67,
+    "log2_fc": 0.69898606,
+    "p_value": 0.13111052,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.16388815,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "Metabolisme_SIM_02",
+    "family": "Metabolisme",
+    "normal_ua": 51.85,
+    "cryptobiosis_ua": 220.34,
+    "log2_fc": 2.08731553,
+    "p_value": 0.0017297688,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.00376036696,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "Metabolisme_SIM_03",
+    "family": "Metabolisme",
+    "normal_ua": 148.32,
+    "cryptobiosis_ua": 18.08,
+    "log2_fc": -3.03624657,
+    "p_value": 1.7280433e-06,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 1.7280433e-05,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "Metabolisme_SIM_04",
+    "family": "Metabolisme",
+    "normal_ua": 155.56,
+    "cryptobiosis_ua": 182.77,
+    "log2_fc": 0.23255814,
+    "p_value": 0.72829028,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.774776894,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
+  },
+  {
+    "name": "Metabolisme_SIM_05",
+    "family": "Metabolisme",
+    "normal_ua": 188.81,
+    "cryptobiosis_ua": 97.22,
+    "log2_fc": -0.95761014,
+    "p_value": 0.026911285,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.0434052984,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "Metabolisme_SIM_06",
+    "family": "Metabolisme",
+    "normal_ua": 393.93,
+    "cryptobiosis_ua": 958.37,
+    "log2_fc": 1.28264346,
+    "p_value": 0.0084258797,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.0150462137,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "Metabolisme_SIM_07",
+    "family": "Metabolisme",
+    "normal_ua": 63.85,
+    "cryptobiosis_ua": 18.25,
+    "log2_fc": -1.80679016,
+    "p_value": 0.0036801895,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.007360379,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "Metabolisme_SIM_08",
+    "family": "Metabolisme",
+    "normal_ua": 67.93,
+    "cryptobiosis_ua": 12.6,
+    "log2_fc": -2.43062512,
+    "p_value": 6.4356579e-06,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 5.36304825e-05,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sous-exprimee"
+  },
+  {
+    "name": "Metabolisme_SIM_09",
+    "family": "Metabolisme",
+    "normal_ua": 438.8,
+    "cryptobiosis_ua": 3202.65,
+    "log2_fc": 2.86763071,
+    "p_value": 0.00013328499,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.000454267467,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Sur-exprimee"
+  },
+  {
+    "name": "Metabolisme_SIM_10",
+    "family": "Metabolisme",
+    "normal_ua": 132.23,
+    "cryptobiosis_ua": 108.84,
+    "log2_fc": -0.28084067,
+    "p_value": 0.76591262,
+    "source": "simulated",
+    "active_conditions": [
+      "desiccation"
+    ],
+    "description": "Données fictives pour tester les graphiques de TardiProt.",
+    "adj_p_value": 0.797825646,
+    "adjustment": "BH (50 simulated proteins)",
+    "status": "Non-significative"
   }
 ]

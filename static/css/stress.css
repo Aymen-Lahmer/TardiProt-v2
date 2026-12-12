@@ -1,69 +1,344 @@
-/* Stress response page — extends pages.css without modifying other pages. */
-.stress-page { max-width: 1080px; --normal: #547b9e; --crypto: #458a85; --neutral: #a6afb8; }
-.stress-page .condition-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; margin: 28px 0 16px; }
-.stress-page .condition { border-top: 3px solid var(--normal); padding: 18px 20px; }
-.stress-page .condition.crypto { border-top-color: var(--crypto); }
-.stress-page .condition h2 { margin-top: 8px; font-size: 19px; letter-spacing: -.4px; }
-.stress-page .condition p { margin-top: 5px; color: var(--muted); }
-.stress-page .plot-card, .stress-page .detail-card, .stress-page .table-card { padding: clamp(14px, 3vw, 24px); margin-top: 16px; }
-.plot-head { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-.stress-page .plot-head h2 { font-size: 20px; letter-spacing: -.5px; margin-top: 5px; }
-.dataset-tag { border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; font-size: 11px; color: var(--muted); }
-.controls { display:grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap:12px; margin:22px 0 16px; }
-.controls label { display:flex; flex-direction:column; gap:8px; font-size:11px; font-weight:500; color:#515d69; }
-.controls label:last-child { display:block; }
-.controls select, .table-card button { border:1px solid var(--line); border-radius:8px; padding:9px 10px; background:#fff; font:inherit; font-size:12px; color:var(--ink); cursor:pointer; }
-.controls input { display:block; width:100%; margin-top:12px; accent-color:var(--teal); }
-.controls output { font-variant-numeric:tabular-nums; color:var(--teal); }
-.direction { display:flex; justify-content:space-between; gap:12px; padding:10px 0 0; font-size:11px; font-weight:500; }
-.direction span:first-child { color:var(--normal); }
-.direction span:last-child { color:var(--crypto); text-align:right; }
-.plot { width:100%; position:relative; }
-.plot svg { display:block; width:100%; height:auto; overflow:visible; }
-.plot text { font-family:inherit; font-size:12px; fill:var(--muted); }
-.plot .axis-label { font-size:13px; fill:var(--ink); }
-.plot circle { cursor:pointer; stroke:white; stroke-width:1.5; transition:r .12s; }
-.plot circle:hover, .plot circle:focus { r:7.5; stroke:#20242b; stroke-width:1.5; outline:none; }
-.plot circle.selected { stroke:#20242b; stroke-width:2; }
-.legend { display:flex; flex-wrap:wrap; justify-content:center; gap:12px 20px; margin-top:8px; font-size:11px; color:var(--muted); }
-.legend span { display:inline-flex; align-items:center; gap:6px; }
-.legend b { font-weight:600; color:var(--ink); }
-.legend .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
-.normal-dot,.normal-bar { background:var(--normal); }
-.crypto-dot,.crypto-bar { background:var(--crypto); }
-.neutral-dot { background:var(--neutral); }
-.stress-page .plot-card .note { font-size:11px; color:var(--muted); }
-.abundance-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-top:20px; }
-.abundance-grid strong { font-size:21px; display:block; margin-top:7px; font-weight:600; font-variant-numeric:tabular-nums; }
-.track { height:8px; background:#edf0f1; border-radius:5px; overflow:hidden; margin-top:10px; }
-.track div { height:100%; border-radius:5px; }
-.detail-stats { display:flex; flex-wrap:wrap; gap:12px 26px; border-top:1px solid var(--line); padding-top:14px; margin-top:20px; font-size:12px; color:var(--muted); }
-.detail-stats b { color:var(--ink); margin-left:6px; font-weight:500; font-variant-numeric:tabular-nums; }
-.table-card button:hover { background:#f3f4f4; }
-.table-scroll { max-height:310px; overflow:auto; margin-top:16px; }
-.table-card table { width:100%; border-collapse:collapse; font-size:12px; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.table-card th,.table-card td { padding:10px 12px; text-align:right; border-bottom:1px solid var(--line); }
-.table-card th { position:sticky; top:0; background:#f3f4f4; font-weight:500; color:var(--muted); }
-.table-card th:nth-child(-n+2),.table-card td:nth-child(-n+2) { text-align:left; }
-.table-card td button { border:0; padding:0; background:none; color:#537a89; font-weight:500; }
-.table-card tr.active td { background:#edf4f3; }
-.stress-page .method p { font-size:12px; color:var(--muted); }
-@media(max-width:720px) { .controls { grid-template-columns:repeat(2,minmax(0,1fr)); } .plot text { font-size:16px; } .plot .axis-label { font-size:17px; } }
-@media(max-width:410px) { .condition-grid { gap:8px!important; } .stress-page .condition { padding:12px; } .stress-page .condition h2 { font-size:16px; } .direction { font-size:10px; } }
-
-/* Dataset import — same visual language as the existing cards. */
-.stress-page .import-card { padding:clamp(14px,3vw,24px); margin-top:16px; }
-.import-controls { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto; gap:12px; align-items:end; margin-top:18px; }
-.import-controls label { display:flex; flex-direction:column; gap:8px; font-size:11px; font-weight:500; color:#515d69; min-width:0; }
-.import-controls input,.import-controls select,.import-controls button,.import-links button { font:inherit; font-size:12px; color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:9px 10px; background:white; min-width:0; }
-.import-controls input { width:100%; }
-.import-controls button { background:var(--teal); color:white; cursor:pointer; padding:11px 16px; }
-.import-controls button:disabled { opacity:.5; cursor:wait; }
-.import-links { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-.import-links button { color:#537a89; cursor:pointer; }
-.import-links button:hover { background:#f3f4f4; }
-.stress-page .import-message { font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
-.stress-page .import-message[data-kind="error"] { color:#a34b42; }
-.stress-page .import-message[data-kind="success"] { color:#326e69; }
-.stress-page .import-card code { font-size:11px; overflow-wrap:anywhere; }
-@media(max-width:720px) { .import-controls { grid-template-columns:1fr; } }
+/* Styles locaux au module TardiProt. Charger après pages.css. */
+.stress-page {
+  --blue:#336daf;
+  --orange:#c35825;
+  --gray:#94a1ac;
+  --action:#263b48;
+  --subtle:#566875;
+  max-width:1320px;
+  padding:34px clamp(14px,3vw,40px) 68px;
+  font-size:13px;
+  font-variant-numeric:tabular-nums}
+.stress-page [hidden] {
+  display:none!important}
+.stress-page .card {
+  padding:20px;
+  min-width:0;
+  margin:0;
+  border-color:#dde3e5;
+  box-shadow:0 2px 3px #153d4804}
+.stress-page .eyebrow {
+  color:#276a65}
+.stress-page h1 {
+  font-size:clamp(25px,3vw,34px)}
+.stress-page .card h2 {
+  font-size:18px;
+  letter-spacing:-.4px;
+  margin:0}
+.stress-page p, .stress-page .intro {
+  font-size:13px;
+  color:var(--subtle);
+  margin:8px 0 0;
+  line-height:1.55}
+.stress-page .top, .stress-page .actions, .stress-page .head, .stress-page .legend, .stress-page .filter-bottom, .stress-page .key {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap}
+.stress-page .top, .stress-page .head {
+  justify-content:space-between}
+.stress-page .top {
+  margin-bottom:20px}
+.stress-page .head {
+  min-height:34px;
+  margin-bottom:12px}
+.stress-page .head span, .stress-page .filter-bottom span, .stress-page #plot-note, .stress-page #import-message {
+  font-size:12px;
+  color:var(--subtle)}
+.stress-page :is(button,input,select) {
+  font:inherit;
+  accent-color:#276a65;
+  min-width:0}
+.stress-page :is(select,button) {
+  border:1px solid #d5dee1;
+  border-radius:8px;
+  background:#fff;
+  color:var(--ink);
+  padding:9px 11px;
+  cursor:pointer;
+  font-size:13px}
+.stress-page button:hover {
+  background:#edf5f5}
+.stress-page button:disabled {
+  opacity:.55;
+  cursor:default}
+.stress-page #open-import, .stress-page #import-button {
+  background:var(--action);
+  color:white;
+  border-color:var(--action)}
+.stress-page #open-import:hover, .stress-page #import-button:hover {
+  background:#15544e}
+.stress-page .actions a, .stress-page #clear, .stress-page td button, .stress-page #sort {
+  color:#276a65;
+  font-weight:600;
+  padding:0;
+  border:0;
+  background:none}
+.stress-page :is(#clear,td button,#sort):hover {
+  text-decoration:underline}
+.stress-page #import-form {
+  margin-top:16px}
+.stress-page #import-box {
+  margin-bottom:10px;
+  overflow-wrap:anywhere}
+.stress-page #import-message:not(:empty) {
+  margin:12px 0;
+  overflow-wrap:anywhere}
+.stress-page #import-message[data-kind=error] {
+  color:#a63a24}
+.stress-page #import-message[data-kind=success] {
+  color:#276a65}
+.stress-page .filters {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr)) .73fr 1.12fr;
+  gap:16px;
+  padding:16px 20px}
+.stress-page .filters label {
+  color:var(--subtle);
+  font-size:12px;
+  min-width:0}
+.stress-page .filters select, .stress-page .range input {
+  display:block;
+  width:100%;
+  margin:7px 0 0}
+.stress-page .range input {
+  height:36px}
+.stress-page .range output {
+  color:#276a65;
+  font-weight:700}
+.stress-page .filter-bottom {
+  grid-column:1/-1;
+  border-top:1px solid #e7ecee;
+  padding-top:12px}
+.stress-page .filter-bottom label {
+  display:flex;
+  align-items:center;
+  gap:7px;
+  margin-right:auto}
+.stress-page .filter-bottom input {
+  margin:0;
+  width:15px;
+  height:15px}
+.stress-page .panels {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:16px;
+  margin:16px 0 10px}
+.stress-page .viz {
+  display:flex;
+  flex-direction:column}
+.stress-page #plot {
+  min-width:0;
+  flex:1;
+  display:grid;
+  align-items:center}
+.stress-page #plot svg {
+  width:100%;
+  display:block;
+  overflow:visible}
+.stress-page #plot text {
+  fill:#576a79;
+  font-size:12px}
+.stress-page #plot .point {
+  cursor:pointer;
+  stroke:white;
+  stroke-width:1.6}
+.stress-page #plot .imported {
+  stroke:#334e60;
+  stroke-dasharray:2 2}
+.stress-page #plot .point:is(.chosen,:hover,:focus-visible) {
+  stroke:#172f42;
+  stroke-dasharray:none;
+  stroke-width:2.5;
+  outline:none}
+.stress-page #plot .tag {
+  font-weight:600;
+  fill:#223e50;
+  paint-order:stroke;
+  stroke:white;
+  stroke-width:4;
+  stroke-linejoin:round;
+  pointer-events:none}
+.stress-page .legend {
+  justify-content:center;
+  gap:9px 16px;
+  font-size:12px;
+  color:var(--subtle);
+  margin-top:8px}
+.stress-page .legend i {
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:100%;
+  margin-right:5px}
+.stress-page .legend b {
+  color:var(--ink);
+  margin-left:3px}
+.stress-page .down {
+  background:var(--blue)}
+.stress-page .up {
+  background:var(--orange)}
+.stress-page .neutral {
+  background:var(--gray)}
+.stress-page .matrix {
+  overflow:auto;
+  max-height:342px;
+  scrollbar-width:thin}
+.stress-page .matrix-head, .stress-page button.hm {
+  display:grid;
+  grid-template-columns:minmax(0,1.42fr) minmax(0,1fr) minmax(0,1fr);
+  gap:3px;
+  text-align:center;
+  align-items:center}
+.stress-page .matrix-head {
+  position:sticky;
+  top:0;
+  z-index:1;
+  background:white;
+  height:33px;
+  color:var(--subtle);
+  font-size:12px}
+.stress-page #sort {
+  font-size:12px;
+  text-align:left}
+.stress-page button.hm {
+  width:100%;
+  padding:2px 3px;
+  border:0;
+  background:white;
+  min-height:38px;
+  border-radius:5px}
+.stress-page .hm span {
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-size:12px}
+.stress-page .hm span:first-child {
+  text-align:left;
+  padding-left:4px}
+.stress-page .hm .cell {
+  padding:9px 1px;
+  border-radius:4px;
+  font-weight:600}
+.stress-page button.hm:is(.chosen,:hover,:focus-visible) {
+  box-shadow:inset 0 0 0 2px #254558;
+  background:#e6eef1;
+  outline:none}
+.stress-page .hm.chosen span:first-child {
+  font-weight:bold}
+.stress-page .cell.missing {
+  background:repeating-linear-gradient(135deg,#f3f5f6 0 4px,#e6ebed 4px 5px);
+  color:var(--subtle)}
+.stress-page .key {
+  margin:16px 0 0;
+  flex-wrap:nowrap;
+  font-size:11px;
+  color:var(--subtle)}
+.stress-page #gradient {
+  flex:1;
+  height:9px;
+  border-radius:4px}
+.stress-page #heat-note {
+  font-size:12px}
+.stress-page .detail, .stress-page .results, .stress-page details {
+  margin-top:16px}
+.stress-page .detail dl {
+  display:flex;
+  gap:14px 30px;
+  flex-wrap:wrap}
+.stress-page .detail dt {
+  font-size:11px;
+  color:var(--subtle);
+  margin-bottom:5px}
+.stress-page .detail dd {
+  font-weight:600}
+.stress-page .detail, .stress-page .empty {
+  overflow-wrap:anywhere}
+.stress-page .empty {
+  text-align:center;
+  padding:35px 5px;
+  color:var(--subtle)}
+.stress-page .scroll {
+  overflow:auto;
+  max-height:340px}
+.stress-page .results table {
+  width:100%;
+  border-collapse:collapse;
+  white-space:nowrap;
+  font-size:12px}
+.stress-page .results :is(th,td) {
+  text-align:right;
+  padding:10px;
+  border-bottom:1px solid #e5ebed}
+.stress-page .results :is(th,td):nth-child(-n+2) {
+  text-align:left}
+.stress-page .results th {
+  position:sticky;
+  top:0;
+  background:#f1f5f6;
+  color:var(--subtle);
+  font-weight:500}
+.stress-page .results tr.chosen {
+  background:#e8f4f3}
+.stress-page summary {
+  cursor:pointer;
+  font-weight:600}
+@media(max-width:980px) {
+  .stress-page .panels {
+  grid-template-columns:1fr}
+.stress-page .filters {
+  grid-template-columns:repeat(3,minmax(0,1fr))}
+.stress-page .matrix {
+  max-height:436px}
+.stress-page #plot svg {
+  max-height:425px}
+}
+@media(max-width:640px) {
+  .stress-page .filters {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px}
+.stress-page .range {
+  grid-column:1/-1}
+.stress-page .card {
+  padding:13px}
+.stress-page .filter-bottom label {
+  width:100%}
+.stress-page .matrix-head, .stress-page .hm span, .stress-page .legend {
+  font-size:11px}
+.stress-page .matrix-head, .stress-page button.hm {
+  grid-template-columns:1.2fr .85fr 1fr}
+.stress-page .head select {
+  font-size:12px;
+  padding:8px 5px}
+.stress-page .page-head {
+  padding:14px}
+.stress-page .page-head .back {
+  max-width:45%;
+  text-align:right}
+}
+.stress-page #query {
+  width:min(190px,100%);
+  height:34px;
+  margin:0;
+  font-size:13px;
+  border-radius:8px}
+.stress-page #readout {
+  background:#f1f6f6;
+  border-radius:7px;
+  padding:8px;
+  font-size:12px;
+  color:#294a50;
+  text-align:center;
+  overflow-wrap:anywhere}
+.stress-page .legend {
+  margin-top:13px}
+.stress-page .card h2 {
+  font-size:16px}
+.stress-page .matrix {
+  max-height:383px}
+.stress-page .hm span:first-child {
+  font-size:11.5px}
+@media(max-width:640px) {
+  .stress-page #query {
+  width:100%}
+}

@@ -379,7 +379,11 @@ def search_proteins(request):
         results = [p for p in results if normalize(p.get('disorder_level')) in disorders]
     if length_min is not None or length_max is not None:
         results = [p for p in results if length_in_range(p, length_min, length_max)]
-    results = [api_record(p, scope) for p in sorted(results, key=lambda p: p['name'].casefold())[:MAX_RESULTS]]
+    results = sorted(results, key=lambda p: p['name'].casefold())
+    # La page Stress demande le jeu public complet pour ses deux graphiques.
+    if scope != 'public' or request.GET.get('view') != 'stress':
+        results = results[:MAX_RESULTS]
+    results = [api_record(p, scope) for p in results]
     return JsonResponse({'query': query, 'scope': scope, 'count': len(results), 'results': results})
 
 

@@ -1,67 +1,82 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f3f4f4" />
-  <title>Stress response · TardiProt</title>
-  <link rel="icon" href="/static/favicon.svg" />
-  <link rel="stylesheet" href="/static/css/pages.css" />
-  <link rel="stylesheet" href="/static/css/stress.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Protein expression · TardiProt</title>
+  <link rel="stylesheet" href="/static/css/pages.css">
+  <link rel="stylesheet" href="/static/css/stress.css">
 </head>
 <body>
-  <header class="page-head">
-    <a class="brand" href="/">TardiProt <span class="badge">3D</span></a>
-    <a class="back" href="/" target="_blank" rel="noopener">Open the viewer ↗</a>
-  </header>
-  <main class="page stress-page">
-    <div class="eyebrow">Proteomics / Stress response</div>
-    <h1>Normal metabolism vs. cryptobiosis</h1>
-    <p>Explore differential protein abundance across tardigrade protein families. Import your own differential abundance results to explore new datasets.</p>
-    <div class="condition-grid">
-      <article class="card condition normal"><div class="eyebrow">Reference · Condition 01</div><h2>Normal metabolism</h2><p>Active state · Baseline abundance</p></article>
-      <article class="card condition crypto"><div class="eyebrow">Comparison · Condition 02</div><h2>Cryptobiosis</h2><p>Stress state · Relative abundance</p></article>
+<header class="page-head">
+  <a class="brand" href="/">TardiProt <span class="badge">3D</span></a>
+  <a class="back" href="/explore_proteins/">Explore the protein database ↗</a>
+</header>
+<main class="page stress-page" data-json-url="/api/proteins/?scope=public&amp;view=stress">
+  <div class="top">
+    <div><div class="eyebrow">Proteomics / Stress response</div>
+      <h1>Normal metabolism vs. cryptobiosis</h1>
+      <p class="intro">Log₂FC is interpreted as log₂(cryptobiosis / normal). This direction is assumed for the original records.</p>
     </div>
-    <section class="card import-card" aria-label="Import protein data">
-      <div class="plot-head"><div><div class="eyebrow">Data management</div><h2>Import protein data</h2></div><span class="dataset-tag" id="dataset-count">40 proteins</span></div>
-      <p>Upload a CSV with protein identifiers, families, mean abundance in both conditions and raw p-values.</p>
-      <form id="import-form" class="import-controls">
-        <label>CSV file<input id="csv-file" type="file" accept=".csv,text/csv,text/plain" required></label>
-        <label>Import mode<select id="import-mode"><option value="replace">Replace current dataset</option><option value="append">Add to current dataset</option></select></label>
-        <button type="submit" id="import-button">Import CSV</button>
-      </form>
-      <div class="import-links"><button type="button" id="template">Download example CSV ↓</button><button type="button" id="reset-data">Restore simulated dataset</button></div>
-      <p class="note">Required columns: <code>gene_id,famille,normal_ua,cryptobiosis_ua,p_value</code>. Comma or semicolon separators accepted. Raw p-values must be supplied (not inferred from two means). Log2 fold changes and BH-adjusted p-values are recalculated.</p>
-      <p class="import-message" id="import-message" role="status" aria-live="polite">No file imported. Changes are local to this page and reset on reload.</p>
+    <div class="actions">
+      <button id="open-import" aria-expanded="false" aria-controls="import-box">＋ Add CSV</button>
+      <button id="download" disabled>↓ Export all</button>
+    </div>
+  </div>
+  <section id="import-box" class="card" hidden>
+    <h2>Append proteins</h2>
+    <p>Use a CSV with <code>name,family,log2_fc,adj_p_value</code> or <code>gene_id,famille,normal_ua,cryptobiosis_ua,p_value</code>. Duplicate names are skipped. Additions clear on reload.</p>
+    <form id="import-form" class="actions">
+      <input id="csv-file" aria-label="CSV file" type="file" accept=".csv,text/csv,text/plain" required disabled>
+      <button id="import-button" disabled>Add proteins</button>
+      <a id="example" href="data:text/csv;base64,Z2VuZV9pZCxmYW1pbGxlLG5vcm1hbF91YSxjcnlwdG9iaW9zaXNfdWEscF92YWx1ZSxzb3VyY2UKQ0FIU18xMSxDQUhTLDEyNSwzODAsMC4wMDEyLHNpbXVsYXRlZF9hZGRfb24KQ0FIU18xMixDQUhTLDQ4MCwxOTAsMC4wMDYsc2ltdWxhdGVkX2FkZF9vbgpDQUhTXzEzLENBSFMsMjUwLDI2NSwwLjcyLHNpbXVsYXRlZF9hZGRfb24KU0FIU18xMSxTQUhTLDIxMCw0OTAsMC4wMDQsc2ltdWxhdGVkX2FkZF9vbgpTQUhTXzEyLFNBSFMsNjIwLDI0MCwwLjAwMjUsc2ltdWxhdGVkX2FkZF9vbgpTQUhTXzEzLFNBSFMsMzMwLDMxMCwwLjYxLHNpbXVsYXRlZF9hZGRfb24KTEVBTV8xMSxMRUFNLDk1LDI5MCwwLjAwMDgsc2ltdWxhdGVkX2FkZF9vbgpMRUFNXzEyLExFQU0sNTEwLDI2MCwwLjAxOCxzaW11bGF0ZWRfYWRkX29uCkxFQU1fMTMsTEVBTSwxODAsMTk1LDAuNDgsc2ltdWxhdGVkX2FkZF9vbgpEc3VwXzExLERzdXAsMTUwLDQxMCwwLjAwMyxzaW11bGF0ZWRfYWRkX29uCkRzdXBfMTIsRHN1cCw3MjAsMjgwLDAuMDAxLHNpbXVsYXRlZF9hZGRfb24KRHN1cF8xMyxEc3VwLDQ0MCw0NjAsMC44MyxzaW11bGF0ZWRfYWRkX29uCg==" download="add-on.csv">Download simulated example</a>
+      <button id="reset-data" type="button" disabled>Restore JSON data</button>
+    </form>
+  </section>
+  <div id="import-message" role="status"></div>
+  <section class="filters card" aria-label="Shared filters">
+    <label>Protein family<select id="family"><option value="">All families</option></select></label>
+    <label>Active condition<select id="condition"><option value="">All annotations</option></select></label>
+    <label>Significance<select id="metric"><option value="q">Adjusted p-value</option><option value="p">Raw p-value</option></select></label>
+    <label>p-value cutoff<select id="alpha"><option value=".05">0.05</option><option value=".01">0.01</option><option value=".001">0.001</option></select></label>
+    <label class="range">|Log₂FC| ≥ <output id="fc-value">0.50</output><input id="fc" type="range" min="0" max="4" step=".05" value=".5"></label>
+    <div class="filter-bottom">
+      <input id="query" type="search" aria-label="Find a protein" placeholder="Find a protein…" autocomplete="off">
+      <label><input id="only" type="checkbox"> Only show proteins passing both cutoffs</label>
+      <span id="dataset-tag"></span><button id="clear" type="button">Reset filters</button>
+    </div>
+  </section>
+  <div class="panels">
+    <section class="card viz">
+      <div class="head"><h2>Volcano plot</h2><span id="dataset-count"></span></div>
+      <div id="plot"></div>
+      <div id="readout" aria-live="polite"></div>
+      <div class="legend"><span><i class="down"></i>Normal <b id="count-down"></b></span><span><i class="up"></i>Cryptobiosis <b id="count-up"></b></span><span><i class="neutral"></i>Below cutoffs <b id="count-neutral"></b></span></div>
     </section>
-    <section class="card plot-card" aria-label="Differential protein abundance">
-      <div class="plot-head"><div><div class="eyebrow">Differential abundance</div><h2>Volcano plot</h2></div><span class="dataset-tag" id="dataset-tag">Simulated dataset</span></div>
-      <div class="controls">
-        <label>Protein family<select id="family"><option value="all">All families</option><option>CAHS</option><option>SAHS</option><option>LEAM</option><option>Dsup</option></select></label>
-        <label>Significance<select id="metric"><option value="p">Raw p-value</option><option value="q">Adjusted p-value (BH)</option></select></label>
-        <label>Significance cutoff<select id="alpha"><option value="0.05">0.05</option><option value="0.01">0.01</option><option value="0.001">0.001</option></select></label>
-        <label>|Log2 fold change| ≥ <output id="fc-value">0.50</output><input id="fc" type="range" min="0" max="1.5" step="0.05" value="0.5"></label>
+    <section class="card viz">
+      <div class="head"><h2>Heatmap</h2><select id="mode" aria-label="Heatmap scale"><option value="rel">Relative log₂</option><option value="abs">Abundance (AU)</option></select></div>
+      <div class="matrix">
+        <div class="matrix-head"><button id="sort" type="button" title="Change protein order">Log₂FC ↓</button><span>Normal</span><span>Cryptobiosis</span></div>
+        <div id="heat"></div>
       </div>
-      <div class="direction"><span>← Higher in normal metabolism</span><span>Higher in cryptobiosis →</span></div>
-      <div id="plot" class="plot" aria-label="Volcano plot"></div>
-      <div class="legend" aria-label="Plot legend"><span><i class="dot normal-dot"></i>Higher in normal <b id="count-down">0</b></span><span><i class="dot neutral-dot"></i>Below thresholds <b id="count-neutral">0</b></span><span><i class="dot crypto-dot"></i>Higher in cryptobiosis <b id="count-up">0</b></span></div>
-      <p class="note">Hover or select a point to inspect a protein. Dashed lines indicate the selected thresholds.</p>
+      <div class="key"><span id="low"></span><div id="gradient"></div><span id="high"></span></div>
+      <p id="heat-note"></p>
     </section>
-    <section class="card detail-card" aria-live="polite">
-      <div class="plot-head"><div><div class="eyebrow">Selected protein</div><h2 id="selected-name">—</h2></div><span id="selected-status" class="dataset-tag"></span></div>
-      <div class="abundance-grid">
-        <div><div class="eyebrow">Normal metabolism</div><strong id="normal-value">—</strong><div class="track"><div id="normal-bar" class="normal-bar"></div></div></div>
-        <div><div class="eyebrow">Cryptobiosis</div><strong id="crypto-value">—</strong><div class="track"><div id="crypto-bar" class="crypto-bar"></div></div></div>
-      </div>
-      <div class="detail-stats"><span>Log2 fold change <b id="selected-fc">—</b></span><span>p-value <b id="selected-p">—</b></span><span>Adjusted p-value <b id="selected-q">—</b></span></div>
-    </section>
-    <section class="card table-card">
-      <div class="plot-head"><div><div class="eyebrow">Dataset</div><h2>Protein abundance</h2></div><button id="download" type="button">Download CSV ↓</button></div>
-      <div class="table-scroll"><table><thead><tr><th>Protein</th><th>Family</th><th>Normal (AU)</th><th>Cryptobiosis (AU)</th><th>Log2 FC</th><th>p-value</th><th>Adjusted p</th></tr></thead><tbody id="protein-rows"></tbody></table></div>
-    </section>
-    <section class="method"><h2>About the data</h2><p id="data-method">The 40 protein identifiers and both condition means come from the original simulated CSV files. Five synthetic replicates per condition and protein were generated around each original mean (sample CV drawn between 8% and 30%, seed 42). Two-sided Welch t-tests and Benjamini–Hochberg correction across all 40 proteins provide illustrative p-values. Log2 fold change = log2(cryptobiosis / normal). Abundance is in arbitrary units (AU).</p><p id="data-warning"><strong>Demonstration only.</strong> Neither protein identifiers, replicates nor significance values are experimental evidence of cryptobiosis-related changes.</p></section>
-  </main>
-  <script src="/static/js/stress_data.js"></script>
-  <script src="/static/js/stress.js"></script>
+  </div>
+  <div id="plot-note" role="status"></div>
+  <section class="card detail">
+    <div class="head"><h2 id="selected-name">Select a protein</h2><span id="selected-status"></span></div>
+    <dl id="values"></dl><p id="description"></p>
+  </section>
+  <section class="card results" id="results">
+    <div class="head"><h2>Protein data</h2><span>Click a name to select it in both charts.</span></div>
+    <div class="scroll"><table><thead><tr><th>Protein</th><th>Family</th><th>Normal (AU)</th><th>Cryptobiosis (AU)</th><th>Log₂FC</th><th>Raw p</th><th>Adjusted p</th><th>Source</th></tr></thead><tbody id="protein-rows"></tbody></table></div>
+  </section>
+  <details class="card"><summary>Data and interpretation</summary>
+    <p>Each protein has one contrast. Relative values are centered per row on the log₂ scale. Subtract the normal cell from the cryptobiosis cell to recover log₂FC, up to rounding. Active conditions are annotations. A dash means unavailable. Abundances are comparable only if expressed on a common scale.</p>
+    <p>Simulated records are marked in the data table. Supplied adjusted p-values are retained. For imported records missing an adjusted p-value, Benjamini–Hochberg correction uses the raw p-values of accepted rows within that CSV. The combined view has no global FDR correction. Raw mode omits entries without a raw p-value. Rings mark CSV points. The example is simulated.</p>
+  </details>
+</main>
+<script src="/static/js/stress.js" defer></script>
 </body>
 </html>

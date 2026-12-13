@@ -590,3 +590,12 @@ def get_rcsb_cif(request):
         return JsonResponse({'error': 'Unable to retrieve CIF file from RCSB'}, status=502)
 
     return HttpResponse(response.text, content_type='text/plain; charset=utf-8')
+
+# ---------------------------------------------------------------------------
+# Simulation des données
+# ---------------------------------------------------------------------------
+def simulation(request):
+    with open(DATA_DIR / 'simulation.json', 'r', encoding='utf-8') as file:
+        data = json.load(file)
+
+    return JsonResponse(data, safe=False)

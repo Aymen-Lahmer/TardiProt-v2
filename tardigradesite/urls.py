@@ -26,5 +26,6 @@ urlpatterns = [
     re_path(r'^static/(?P<path>.+)$', views.serve_static, {'document_root': str(STATIC_DIR)}),
     path('rcsb/', views.get_rcsb_cif, name='rcsb_cif'),
     path('<str:name>/', views.page, name='page'),
+    path('api/simulation/', views.simulation, name='simulation'),
     
 ]
